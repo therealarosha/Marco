@@ -138,9 +138,10 @@ export default function AdminCMS({ onExit }) {
       setDbExists(true);
       setStatusMsg({ type: 'success', text: 'Saved to Firebase Firestore.' });
     } catch (err) {
+      console.error('Firestore save error:', err);
       const msg =
         err?.code === 'permission-denied'
-          ? 'Missing or insufficient permissions: ensure Firestore rules are deployed (`npx -y firebase-tools@latest deploy --only firestore:rules`) and you are signed in with the verified owner Google account.'
+          ? `Permission denied for ${user?.email || 'signed-in user'}: ensure Firestore rules are deployed (\`npx -y firebase-tools@latest deploy --only firestore:rules\`) and you are signed in with the verified owner Google account.`
           : err.message || 'Save failed. Check Firestore rules and connection.';
       setStatusMsg({ type: 'error', text: msg });
     } finally {
