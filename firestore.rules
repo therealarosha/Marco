@@ -20,10 +20,10 @@ rules_version = '2';
 //       - roles: list<string> (required, 0..16 items)
 //       - contacts: map (required, exact keys: email, github, linkedin, instagram, youtube)
 //           - email: string (required, '' or valid email <= 254 chars)
-//           - github: string (required, '' or http(s) URL <= 500 chars)
-//           - linkedin: string (required, '' or http(s) URL <= 500 chars)
-//           - instagram: string (required, '' or http(s) URL <= 500 chars)
-//           - youtube: string (required, '' or http(s) URL <= 500 chars)
+//           - github: string (required, '' or http(s) URL <= 2000 chars)
+//           - linkedin: string (required, '' or http(s) URL <= 2000 chars)
+//           - instagram: string (required, '' or http(s) URL <= 2000 chars)
+//           - youtube: string (required, '' or http(s) URL <= 2000 chars)
 //   - stats: list<map> (required, 1..8 items)
 //   - arsenal: map (required, exact keys: tech, creative, leadership)
 //       - tech: list<map> (required, 0..25 items)
@@ -33,7 +33,7 @@ rules_version = '2';
 //   - gallery: list<map> (required, 0..40 items)
 //   - leadershipPillars: list<map> (required, 1..8 items)
 //   - siteConfig: map (required, exact keys: theme, loader, lottie, sections, navbar, hero, footer, pages)
-//       - theme: map (accentColor hex, cardRadius <= 30 chars, showDotGrid bool)
+//       - theme: map (accentColor hex, cardRadius in allowed Tailwind radius values, showDotGrid bool)
 //       - loader: map (enabled bool, style in ['telemetry','shutter','lottie'],
 //                      durationMs 500..5000, oncePerSession bool, tagline <= 200 chars,
 //                      lottiePreset <= 50 chars, lottieUrl '' or http(s))
@@ -42,8 +42,8 @@ rules_version = '2';
 //                      opacity 0..1, speed 0.1..5, blur 0..20, loop bool, monochrome bool)
 //       - sections: list<map> (required, 1..12 items)
 //       - navbar: map (brandText <= 120, showUniversityTag bool, universityTag <= 60,
-//                      showCta bool, ctaLabel <= 80, ctaHref <= 300, links list 0..12)
-//       - hero: map (headline <= 400, subheadline <= 800, bentoOrder list 1..6,
+//                      showCta bool, ctaLabel <= 80, ctaHref safe href <= 2000, links list 0..12)
+//       - hero: map (headline <= 400, subheadline <= 800, bentoOrder list 1..4 of valid card keys,
 //                    profileLabel/academiaLabel/craftLabel <= 80, craftTitle <= 160,
 //                    craftDesc <= 500, craftTools list 0..20, buttons list 0..10)
 //       - footer: map (eyebrow <= 80, heading <= 300, subheading <= 600, buttons list 0..10)
@@ -83,7 +83,11 @@ service cloud.firestore {
         && ('email_verified' in request.auth.token)
         && request.auth.token.email is string
         && request.auth.token.email.lower() == 'arodisspj2006@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email_verified == true
+        && ('firebase' in request.auth.token)
+        && request.auth.token.firebase is map
+        && ('sign_in_provider' in request.auth.token.firebase)
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     function hasRequiredFields(data, fields) {
@@ -108,12 +112,24 @@ service cloud.firestore {
 
     function isValidUrl(url) {
       return url is string
-        && url.size() <= 500
-        && url.lower().matches('^https?://.*');
+        && url.size() <= 2000
+        && url.lower().matches('^https?://[^\\s/?#]+([/?#][^\\s]*)?$');
     }
 
     function isValidOptionalUrl(url) {
       return url is string && (url == '' || isValidUrl(url));
+    }
+
+    function isValidOptionalHref(href) {
+      return href is string
+        && href.size() <= 2000
+        && (
+          href == ''
+          || (href.size() <= 500 && href.matches('^#[^\\s]*$'))
+          || (href.size() <= 500 && href.matches('^/[^\\s]*$'))
+          || isValidUrl(href)
+          || (href.size() <= 500 && href.lower().matches('^mailto:[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}(\\?[^\\s]*)?$'))
+        );
     }
 
     function isValidListBounds(val, minSize, maxSize) {
@@ -196,7 +212,8 @@ service cloud.firestore {
         && hasRequiredFields(theme, keys)
         && theme.accentColor is string
         && theme.accentColor.matches('^#[0-9a-fA-F]{6}$')
-        && isBoundedString(theme.cardRadius, 0, 30)
+        && theme.cardRadius is string
+        && theme.cardRadius in ['', 'rounded-none', 'rounded-lg', 'rounded-xl', 'rounded-2xl']
         && theme.showDotGrid is bool;
     }
 
@@ -270,7 +287,7 @@ service cloud.firestore {
         && isBoundedString(navbar.universityTag, 0, 60)
         && navbar.showCta is bool
         && isBoundedString(navbar.ctaLabel, 0, 80)
-        && isBoundedString(navbar.ctaHref, 0, 300)
+        && isValidOptionalHref(navbar.ctaHref)
         && isValidListBounds(navbar.links, 0, 12);
     }
 
@@ -292,7 +309,8 @@ service cloud.firestore {
         && hasRequiredFields(hero, keys)
         && isBoundedString(hero.headline, 0, 400)
         && isBoundedString(hero.subheadline, 0, 800)
-        && isValidListBounds(hero.bentoOrder, 1, 6)
+        && isValidListBounds(hero.bentoOrder, 1, 4)
+        && hero.bentoOrder.hasOnly(['profile', 'academia', 'craft', 'terminal'])
         && isBoundedString(hero.profileLabel, 0, 80)
         && isBoundedString(hero.academiaLabel, 0, 80)
         && isBoundedString(hero.craftLabel, 0, 80)
