@@ -355,9 +355,9 @@ export const portfolioData = {
     },
     hero: {
       headline: "Engineering solutions through ==Vibe Coding==, shaped by cinematic craft.",
-      subheadline: "Applied Science undergraduate at **Wayamba University of Sri Lanka (WUSL)**. Building practical applications, directing film & motion graphics, and leading teams.",
+      subheadline: "==MARCO.== — Built on quiet resolve and 24fps restraint. Engineering practical software, directing cinema, crafting motion design, and leading teams from concept to ship.",
       bentoOrder: ["profile", "academia", "craft", "terminal"],
-      profileLabel: "01 / Profile",
+      profileLabel: "01 / Behind MARCO",
       academiaLabel: "02 / Academia",
       craftLabel: "03 / Craft & Lead",
       craftTitle: "Cinema, Motion & Core Leadership",

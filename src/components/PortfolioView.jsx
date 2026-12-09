@@ -199,6 +199,7 @@ export default function PortfolioView({
         {activePageSlug ? (
           <CustomPageView
             page={activeCustomPage}
+            content={content}
             theme={theme}
             onNavigateHome={handleGoHome}
             isPreview={isPreview}

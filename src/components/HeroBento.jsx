@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import TerminalWidget from './TerminalWidget';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
-import { SketchBridgeHorizon, SketchDisciplineGlyph } from './SketchArt';
+import { SketchBridgeHorizon, SketchDisciplineGlyph, SketchLogoMark } from './SketchArt';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
 
@@ -116,29 +116,55 @@ export default function HeroBento({
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
-                  {heroConfig?.profileLabel || '01 / Profile'}
+                  {heroConfig?.profileLabel || '01 / Behind MARCO'}
                 </span>
                 <span className="text-[11px] font-mono text-zinc-500">
                   2026
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {personal.displayName || personal.name}
-                <span className="text-accent">.</span>
-              </h2>
+              <div className="flex items-center gap-3 mb-2">
+                <SketchLogoMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0" />
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                    <RichText text="Meet the face behind ==MARCO==" />
+                  </h2>
+                  <p className="text-[11px] font-mono text-zinc-400">
+                    {personal.displayName || personal.name} &bull; {personal.location}
+                  </p>
+                </div>
+              </div>
 
-              <div className="mt-2 mb-6 flex items-center gap-2 font-mono text-xs sm:text-sm">
+              <div className="mt-3 mb-5 flex items-center gap-2 font-mono text-xs sm:text-sm">
                 <span className="text-accent">-&gt;</span>
                 <RoleRotator roles={roles} />
               </div>
 
-              <div className="space-y-3.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              <div className="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 {personal.bio.map((para, i) => (
                   <p key={i}>
                     <RichText text={para} />
                   </p>
                 ))}
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-dashed border-white/[0.1] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
+                    University
+                  </span>
+                  <span className="text-zinc-200 font-medium">
+                    {personal.university}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
+                    Faculty
+                  </span>
+                  <span className="text-zinc-200 font-medium">
+                    {personal.faculty}
+                  </span>
+                </div>
               </div>
             </div>
 
