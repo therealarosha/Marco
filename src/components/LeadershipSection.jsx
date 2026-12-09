@@ -72,18 +72,18 @@ export default function LeadershipSection({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 self-start sm:self-auto">
             <a
               href="#/page/brand"
               onClick={handleBrandClick}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-accent hover:text-white border border-accent/35 hover:border-accent/70 bg-accent/5 hover:bg-accent transition-colors"
+              className="sketch-btn sketch-btn-signal-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
             >
               <span>Brand Story</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:text-white border border-white/[0.1] hover:border-white/[0.25] transition-colors"
+              className="sketch-btn sketch-btn-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
             >
               <span>Connect</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

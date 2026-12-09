@@ -57,7 +57,7 @@ export default function FooterAndContact({
                     key={btn.id || 'copy'}
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium text-zinc-300 hover:text-white bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] transition-colors"
+                    className="sketch-btn sketch-btn-outline inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium"
                   >
                     {copied ? (
                       <>
@@ -84,10 +84,10 @@ export default function FooterAndContact({
                   <a
                     key={btn.id || 'mailto'}
                     href={resolvedBtn.href}
-                    className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-medium transition-colors ${
+                    className={`sketch-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-medium ${
                       btn.variant === 'outline'
-                        ? 'text-zinc-200 hover:text-white bg-[#101012] border border-white/[0.12] hover:border-white/[0.25]'
-                        : 'text-white bg-accent hover:bg-accent-hover'
+                        ? 'sketch-btn-outline'
+                        : 'sketch-btn-accent'
                     }`}
                   >
                     <Mail className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export default function FooterAndContact({
                 href={personal.contacts.github}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/[0.08] hover:border-white/[0.2] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
                 aria-label="GitHub"
               >
                 <GithubIcon className="w-4 h-4" />
@@ -148,7 +148,7 @@ export default function FooterAndContact({
                 href={personal.contacts.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/[0.08] hover:border-white/[0.2] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
@@ -159,7 +159,7 @@ export default function FooterAndContact({
                 href={personal.contacts.youtube}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/[0.08] hover:border-white/[0.2] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
                 aria-label="YouTube"
               >
                 <YoutubeIcon className="w-4 h-4" />
@@ -170,7 +170,7 @@ export default function FooterAndContact({
                 href={personal.contacts.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/[0.08] hover:border-white/[0.2] flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
@@ -179,7 +179,7 @@ export default function FooterAndContact({
 
             <button
               onClick={scrollToTop}
-              className="w-8 h-8 rounded-lg border border-white/[0.08] hover:border-white/[0.2] flex items-center justify-center text-zinc-400 hover:text-white transition-colors ml-2"
+              className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white ml-2"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />

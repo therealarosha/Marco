@@ -73,6 +73,185 @@
   background-size: 20px 20px;
 }
 
+/* Hand-drawn pencil/ink interactive buttons (zero SVG filter rasterization overhead) */
+.sketch-btn {
+  position: relative;
+  border-radius: 9px 6px 10px 7px / 6px 10px 7px 9px;
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.sketch-btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px 2px 2px -3px;
+  border: 1px dashed rgba(250, 250, 250, 0.24);
+  border-radius: 11px 7px 9px 6px / 7px 9px 11px 6px;
+  pointer-events: none;
+  transform: rotate(-0.45deg);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.sketch-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.sketch-btn:hover::before {
+  transform: translate(1.5px, 1.5px) rotate(0deg);
+}
+
+.sketch-btn:active {
+  transform: translate(1px, 1px);
+}
+
+.sketch-btn-accent {
+  background-color: rgb(var(--accent-rgb));
+  color: #ffffff;
+  border: 1.5px solid #fafafa;
+  box-shadow: 2.5px 2.5px 0 rgba(250, 250, 250, 0.22);
+}
+
+.sketch-btn-accent::before {
+  border-color: rgb(var(--accent-rgb) / 0.72);
+}
+
+.sketch-btn-accent:hover {
+  background-color: rgb(var(--accent-hover-rgb));
+  box-shadow: 3.5px 3.5px 0 rgba(250, 250, 250, 0.3);
+}
+
+.sketch-btn-outline {
+  background-color: #101012;
+  color: #e4e4e7;
+  border: 1.5px solid rgba(250, 250, 250, 0.24);
+  box-shadow: 2px 2px 0 rgba(250, 250, 250, 0.1);
+}
+
+.sketch-btn-outline:hover {
+  color: #ffffff;
+  border-color: rgba(250, 250, 250, 0.48);
+  box-shadow: 3px 3px 0 rgb(var(--accent-rgb) / 0.36);
+}
+
+.sketch-btn-outline:hover::before {
+  border-color: rgb(var(--accent-rgb) / 0.55);
+}
+
+.sketch-btn-signal-outline {
+  background-color: rgb(var(--accent-rgb) / 0.08);
+  color: rgb(var(--accent-rgb));
+  border: 1.5px solid rgb(var(--accent-rgb) / 0.58);
+  box-shadow: 2px 2px 0 rgb(var(--accent-rgb) / 0.22);
+}
+
+.sketch-btn-signal-outline::before {
+  border-color: rgba(250, 250, 250, 0.22);
+}
+
+.sketch-btn-signal-outline:hover {
+  background-color: rgb(var(--accent-rgb));
+  color: #ffffff;
+  border-color: #fafafa;
+  box-shadow: 3px 3px 0 rgba(250, 250, 250, 0.28);
+}
+
+/* Hand-sketched ghost button & nav link underline */
+.sketch-btn-ghost {
+  position: relative;
+  color: #a1a1aa;
+  border-bottom: 1.5px dashed rgba(250, 250, 250, 0.26);
+  border-radius: 4px 2px 5px 2px;
+  transition: color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.sketch-btn-ghost:hover {
+  color: #ffffff;
+  border-bottom-color: rgb(var(--accent-rgb));
+  transform: translateY(-1px);
+}
+
+.sketch-nav-link {
+  border-bottom: 1.5px dashed transparent;
+  padding-bottom: 2px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.sketch-nav-link:hover {
+  border-bottom-color: rgb(var(--accent-rgb) / 0.85);
+}
+
+/* Compact hand-drawn icon button (socials, modal close, mobile menu, scroll top) */
+.sketch-icon-btn {
+  position: relative;
+  border: 1.5px solid rgba(250, 250, 250, 0.18);
+  border-radius: 8px 5px 9px 6px / 6px 9px 5px 8px;
+  background-color: #101012;
+  box-shadow: 1.5px 1.5px 0 rgba(250, 250, 250, 0.1);
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.sketch-icon-btn:hover {
+  transform: translate(-1px, -1px);
+  border-color: rgb(var(--accent-rgb) / 0.72);
+  box-shadow: 2.5px 2.5px 0 rgb(var(--accent-rgb) / 0.3);
+}
+
+/* Sketched tag, tool pill, status badge & quick-command chip */
+.sketch-chip {
+  border: 1px dashed rgba(250, 250, 250, 0.22);
+  border-radius: 7px 4px 8px 5px / 5px 8px 4px 7px;
+  background-color: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.sketch-chip:hover {
+  border-color: rgb(var(--accent-rgb) / 0.55);
+  background-color: rgb(var(--accent-rgb) / 0.08);
+}
+
+/* Hand-drawn circular play control for video facades */
+.sketch-play-btn {
+  position: relative;
+  border-radius: 52% 48% 51% 49% / 48% 52% 47% 53%;
+  border: 1.5px solid #fafafa;
+  background-color: rgb(var(--accent-rgb));
+  box-shadow: 2.5px 2.5px 0 rgba(250, 250, 250, 0.24);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sketch-play-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1.5px dashed rgba(250, 250, 250, 0.42);
+  border-radius: 48% 52% 49% 51% / 51% 48% 53% 47%;
+  pointer-events: none;
+  transition: transform 220ms ease, border-color 180ms ease;
+}
+
+.group:hover .sketch-play-btn {
+  transform: scale(1.06);
+  background-color: rgb(var(--accent-hover-rgb));
+  box-shadow: 3.5px 3.5px 0 rgba(250, 250, 250, 0.3);
+}
+
+.group:hover .sketch-play-btn::before {
+  transform: rotate(10deg);
+  border-color: rgb(var(--accent-rgb) / 0.85);
+}
+
 /* Skip off-screen layout/paint cost on mobile phones */
 @supports (content-visibility: auto) {
   .cv-auto {

@@ -206,7 +206,7 @@ export default function HeroBento({
               {craftTools.map((tool, i) => (
                 <span
                   key={`${tool}-${i}`}
-                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-zinc-300 border border-white/[0.06]"
+                  className="sketch-chip text-[10px] font-mono px-2 py-0.5 text-zinc-300"
                 >
                   {tool}
                 </span>
@@ -243,7 +243,7 @@ export default function HeroBento({
 
         {/* Minimalist Editorial Header */}
         <div className="mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-5">
+          <div className="sketch-chip inline-flex items-center gap-2 text-xs font-mono text-zinc-300 px-3 py-1 mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
             <span>{personal.statusBadge}</span>
             <span className="text-zinc-700">/</span>

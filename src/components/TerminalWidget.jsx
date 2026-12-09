@@ -88,13 +88,13 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
       </div>
 
       {/* Quick Commands */}
-      <div className="px-3.5 py-2 flex flex-wrap gap-1.5 border-t border-white/[0.05]">
+      <div className="px-3.5 py-2 flex flex-wrap gap-1.5 border-t border-dashed border-white/[0.08]">
         {['help', 'roles', 'vibe', 'wusl', 'stack', 'leader'].map((cmd) => (
           <button
             key={cmd}
             type="button"
             onClick={() => handleCommand(cmd)}
-            className="text-[10px] px-2 py-0.5 rounded bg-white/[0.03] hover:bg-white/[0.08] text-zinc-400 hover:text-white border border-white/[0.06] transition-colors"
+            className="sketch-chip text-[10px] px-2 py-0.5 text-zinc-400 hover:text-white"
           >
             {cmd}
           </button>
@@ -104,7 +104,7 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
       {/* Prompt Input */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 px-3.5 py-2.5 border-t border-white/[0.06] bg-[#0a0a0c]"
+        className="flex items-center gap-2 px-3.5 py-2.5 border-t border-dashed border-white/[0.1] bg-[#0a0a0c]"
       >
         <span className="text-accent font-semibold">$</span>
         <input
@@ -116,7 +116,7 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
         />
         <button
           type="submit"
-          className="p-1 text-zinc-500 hover:text-white transition-colors"
+          className="sketch-icon-btn p-1.5 text-zinc-400 hover:text-white"
           aria-label="Run command"
         >
           <CornerDownLeft className="w-3.5 h-3.5" />

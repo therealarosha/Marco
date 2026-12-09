@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import RichText from './RichText';
+import { SketchUnderline } from './SketchArt';
 
 export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
   const [activeTab, setActiveTab] = useState('tech');
@@ -31,7 +32,7 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-6 border-b border-white/[0.08]">
+          <div className="flex items-center gap-6 border-b border-dashed border-white/[0.12]">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -46,7 +47,7 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
                 >
                   <span>{tab.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent" />
+                    <SketchUnderline className="absolute -bottom-1 left-0 w-full h-2 pointer-events-none" />
                   )}
                 </button>
               );
@@ -66,7 +67,7 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
                   <span className="text-[10px] font-mono text-zinc-500">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06]">
+                  <span className="sketch-chip text-[10px] font-mono uppercase tracking-wider text-zinc-300 px-2 py-0.5">
                     {item.level}
                   </span>
                 </div>

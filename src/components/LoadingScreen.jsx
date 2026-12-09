@@ -354,7 +354,7 @@ export default function LoadingScreen({
           <button
             type="button"
             onClick={() => setExiting(true)}
-            className="text-zinc-500 hover:text-white transition-colors"
+            className="sketch-chip px-2.5 py-1 text-zinc-400 hover:text-white"
           >
             Skip [ESC]
           </button>

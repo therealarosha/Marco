@@ -101,7 +101,7 @@ export default function Navbar({
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noreferrer' : undefined}
                   onClick={(e) => handleLinkClick(e, item)}
-                  className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+                  className="sketch-nav-link text-xs font-medium text-zinc-400 hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -117,7 +117,7 @@ export default function Navbar({
                 target={/^https?:\/\//i.test(ctaHref) ? '_blank' : undefined}
                 rel={/^https?:\/\//i.test(ctaHref) ? 'noreferrer' : undefined}
                 onClick={(e) => handleLinkClick(e, { href: ctaHref })}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-accent hover:bg-accent-hover transition-colors"
+                className="sketch-btn sketch-btn-accent inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
               >
                 <span>{ctaLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export default function Navbar({
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white transition-colors"
+            className="sketch-icon-btn md:hidden p-1.5 text-zinc-400 hover:text-white"
             aria-label="Toggle Navigation"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -137,13 +137,13 @@ export default function Navbar({
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 p-4 rounded-xl bg-[#101012] border border-white/[0.08] flex flex-col gap-1">
+          <div className="md:hidden mt-4 p-4 rounded-xl minimal-card flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.id || item.href}
                 href={item.href || '#'}
                 onClick={(e) => handleLinkClick(e, item)}
-                className="px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.04] rounded-lg transition-colors"
+                className="px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/[0.04] rounded-lg border-b border-dashed border-white/[0.06] last:border-b-0 transition-colors"
               >
                 {item.label}
               </a>
@@ -152,7 +152,7 @@ export default function Navbar({
               <a
                 href={ctaHref}
                 onClick={(e) => handleLinkClick(e, { href: ctaHref })}
-                className="mt-2 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium text-white bg-accent hover:bg-accent-hover transition-colors"
+                className="sketch-btn sketch-btn-accent mt-3 inline-flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium"
               >
                 <span>{ctaLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

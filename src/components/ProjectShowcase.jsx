@@ -3,6 +3,7 @@ import { ArrowUpRight, Code2, Film, X } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import RichText from './RichText';
 import MediaRenderer from './MediaRenderer';
+import { SketchUnderline } from './SketchArt';
 import { parseVideoSource } from '../lib/mediaUtils';
 
 export default function ProjectShowcase({ projects, sectionMeta, theme }) {
@@ -43,7 +44,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 border-b border-white/[0.08]">
+          <div className="flex flex-wrap items-center gap-5 border-b border-dashed border-white/[0.12]">
             {filterOptions.map((opt) => {
               const isActive = activeFilter === opt.id;
               return (
@@ -58,7 +59,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
                 >
                   <span>{opt.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent" />
+                    <SketchUnderline className="absolute -bottom-1 left-0 w-full h-2 pointer-events-none" />
                   )}
                 </button>
               );
@@ -104,7 +105,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
                         className="rounded-lg border border-white/[0.06]"
                       />
                       {project.videoUrl && (
-                        <span className="absolute bottom-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/75 text-white border border-white/10">
+                        <span className="sketch-chip absolute bottom-2 right-2 text-[9px] font-mono px-1.5 py-0.5 !bg-black/80 text-white">
                           VIDEO
                         </span>
                       )}
@@ -137,12 +138,12 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className={`bg-[#0e0e10] border border-white/[0.12] ${cardRadius} max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto`}
+            className={`minimal-card ${cardRadius} max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto`}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-white/[0.06] transition-colors"
+              className="sketch-icon-btn absolute top-5 right-5 p-1.5 text-zinc-400 hover:text-white"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -202,7 +203,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
                 {selectedProject.techStack.map((tech, i) => (
                   <span
                     key={i}
-                    className="text-[11px] font-mono px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.06] text-zinc-300"
+                    className="sketch-chip text-[11px] font-mono px-2.5 py-1 text-zinc-300"
                   >
                     {tech}
                   </span>
@@ -211,13 +212,13 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/[0.08]">
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-dashed border-white/[0.1]">
               {selectedProject.demoUrl && (
                 <a
                   href={selectedProject.demoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-white bg-accent hover:bg-accent-hover transition-colors"
+                  className="sketch-btn sketch-btn-accent inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
                 >
                   <span>View Project</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -228,7 +229,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
                   href={selectedProject.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors"
+                  className="sketch-btn sketch-btn-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
                 >
                   <GithubIcon className="w-3.5 h-3.5" />
                   <span>Source</span>

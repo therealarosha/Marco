@@ -34,7 +34,7 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] text-zinc-400 px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#101012] self-start md:self-auto">
+          <div className="sketch-chip inline-flex items-center gap-2 font-mono text-[11px] text-zinc-300 px-3 py-1.5 self-start md:self-auto">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             <span>REC • 4K 24FPS</span>
           </div>
@@ -137,10 +137,10 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
                   key={idx}
                   type="button"
                   onClick={() => setActiveFrame(idx)}
-                  className={`text-left p-4 ${cardRadius} border transition-colors ${
+                  className={`minimal-card text-left p-4 ${cardRadius} transition-all ${
                     isActive
-                      ? 'bg-[#141417] border-white/[0.15] border-l-2 border-l-accent'
-                      : 'bg-[#101012] border-white/[0.06] hover:border-white/[0.14]'
+                      ? '!bg-[#141417] !border-[1.5px] !border-accent shadow-[2px_2px_0_rgb(var(--accent-rgb)/0.3)]'
+                      : '!border-dashed !border-white/[0.14] hover:!border-white/[0.3]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">

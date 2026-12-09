@@ -18,9 +18,9 @@ const ICON_MAP = {
 };
 
 const VARIANT_CLASSES = {
-  accent: 'px-4 py-2 rounded-lg text-xs font-medium text-white bg-accent hover:bg-accent-hover transition-colors',
-  outline: 'px-4 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:text-white bg-[#101012] border border-white/[0.12] hover:border-white/[0.28] transition-colors',
-  ghost: 'text-xs font-medium text-zinc-400 hover:text-white transition-colors px-1 py-1',
+  accent: 'sketch-btn sketch-btn-accent px-4 py-2 text-xs font-medium',
+  outline: 'sketch-btn sketch-btn-outline px-4 py-2 text-xs font-medium',
+  ghost: 'sketch-btn-ghost text-xs font-medium px-1.5 py-1',
 };
 
 export function ActionIcon({ icon, className = 'w-3.5 h-3.5' }) {

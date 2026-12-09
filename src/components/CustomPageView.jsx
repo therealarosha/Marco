@@ -35,7 +35,7 @@ export default function CustomPageView({
           <button
             type="button"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-white bg-accent hover:bg-accent-hover transition-colors"
+            className="sketch-btn sketch-btn-accent inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Portfolio</span>
@@ -188,7 +188,7 @@ export default function CustomPageView({
         <button
           type="button"
           onClick={onNavigateHome}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-8"
+          className="sketch-chip inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-white px-3 py-1.5 mb-8"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>

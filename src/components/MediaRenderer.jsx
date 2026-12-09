@@ -53,7 +53,7 @@ export default function MediaRenderer({
                 <div className="absolute inset-0 bg-subtle-dots opacity-40" />
               )}
               <div className="absolute inset-0 bg-black/35" />
-              <span className="relative z-10 w-12 h-12 rounded-full bg-accent group-hover:bg-accent-hover text-white flex items-center justify-center transition-transform group-hover:scale-105">
+              <span className="sketch-play-btn relative z-10 w-12 h-12 text-white flex items-center justify-center">
                 <Play className="w-5 h-5 fill-white ml-0.5" />
               </span>
               <span className="relative z-10 mt-2.5 text-[10px] font-mono uppercase tracking-widest text-zinc-300">
