@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>MARCO. Hand-Drawn Sketch Mark (Light Paper)</title>
+  <g id="drafting-ticks">
+    <path
+      d="M5 20 H14 M86 20 H95 M5 80 H14 M86 80 H95 M20 5 V14 M80 5 V14 M20 86 V95 M80 86 V95"
+      stroke="#09090B"
+      stroke-opacity="0.24"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+  </g>
+  <g id="sketch-frame">
+    <path
+      d="M22 10 C42 9.2, 60 10.6, 78 10 C86 10.2, 90 14, 90 22 C90.6 42, 89.4 60, 90 78 C89.8 86, 86 90, 78 90 C58 90.6, 40 89.4, 22 90 C14 89.8, 10 86, 10 78 C9.4 58, 10.6 40, 10 22 C10.2 14, 14 10.2, 22 10 Z"
+      fill="#FAFAFA"
+      stroke="#09090B"
+      stroke-opacity="0.82"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+  <g id="monogram-m">
+    <path
+      d="M29 70 L29.5 31 L38 31.2 L50 53 L62.2 31 L70.5 31.3 L71 70 L62.5 70 L62.2 46 L51.5 66.5 L48.5 66.5 L37.8 46 L37.5 70 Z"
+      fill="#09090B"
+      stroke="#09090B"
+      stroke-width="1.2"
+      stroke-linejoin="round"
+    />
+  </g>
+  <g id="tally-dot">
+    <circle cx="73" cy="27" r="8.5" fill="#FF4D00" />
+    <circle
+      cx="73"
+      cy="27"
+      r="11"
+      stroke="#FF4D00"
+      stroke-opacity="0.55"
+      stroke-width="1.2"
+      stroke-dasharray="6 4"
+    />
+  </g>
+</svg>

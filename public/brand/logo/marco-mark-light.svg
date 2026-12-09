@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>MARCO. Primary Mark (Light)</title>
+  <g id="container">
+    <rect x="2" y="2" width="96" height="96" rx="20" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="3.5" />
+  </g>
+  <g id="tally-dot">
+    <circle cx="72" cy="28" r="9.5" fill="#FF4D00" />
+  </g>
+  <g id="monogram-m">
+    <path d="M28 70V30h10l12 22 12-22h10v40h-9V46L52 67h-4L37 46v24h-9z" fill="#09090B" />
+  </g>
+</svg>
