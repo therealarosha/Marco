@@ -31,8 +31,6 @@ function PreviewSelectableBlock({
 
   const isSelected = selectedBlock === blockId;
 
-  const brandName = siteConfig.navbar?.brandText?.trim() || 'Marco';
-
   return (
     <div
       onClick={(e) => {
