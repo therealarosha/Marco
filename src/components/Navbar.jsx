@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { SketchLogoMark } from './SketchArt';
+import { SketchLogoMark, SketchWordmark } from './SketchArt';
 
 export default function Navbar({
   personal,
@@ -66,23 +66,30 @@ export default function Navbar({
     <header
       className={`${isPreview ? 'sticky' : 'fixed'} top-0 left-0 right-0 z-40 transition-colors duration-200 ${
         scrolled || isPreview
-          ? 'py-3.5 bg-[#09090b]/95 md:bg-[#09090b]/90 md:backdrop-blur-md border-b border-white/[0.08]'
+          ? 'py-3.5 bg-[#09090b]/95 md:bg-[#09090b]/90 md:backdrop-blur-md border-b border-dashed border-white/[0.14]'
           : 'py-6 bg-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between">
-          {/* Minimal Wordmark & Title-Bar Emblem */}
+          {/* Hand-Drawn Logo Mark & Wordmark */}
           <a
             href="#"
             onClick={(e) => handleLinkClick(e, { href: '#' })}
             className="group flex items-center gap-2.5"
           >
-            <SketchLogoMark className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-            <span className="font-bold text-base tracking-tight text-white">
-              {brandName}
-              <span className="text-accent">.</span>
-            </span>
+            <SketchLogoMark className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            {brandName.trim().toLowerCase() === 'marco' ? (
+              <>
+                <SketchWordmark className="h-5 sm:h-6 w-auto" />
+                <span className="sr-only">{brandName}.</span>
+              </>
+            ) : (
+              <span className="font-bold text-base tracking-tight text-white">
+                {brandName}
+                <span className="text-accent">.</span>
+              </span>
+            )}
             {showUniversityTag && (
               <span className="hidden sm:inline text-[11px] font-mono text-zinc-500">
                 {universityTag}

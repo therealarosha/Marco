@@ -3,7 +3,7 @@ import { Mail, Copy, Check, ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
-import { SketchLogoMark } from './SketchArt';
+import { SketchLogoMark, SketchWordmark } from './SketchArt';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -31,12 +31,14 @@ export default function FooterAndContact({
     { id: 'btn-copy', label: '', action: 'copy', href: '', variant: 'outline', icon: 'none', visible: true },
   ]).filter((b) => b.visible !== false);
 
+  const brandLabel = personal.displayName || personal.name || 'Marco';
+
   return (
-    <footer id="contact" className="pt-20 pb-12 border-t border-white/[0.08] bg-[#09090b]/95 relative z-10">
+    <footer id="contact" className="pt-20 pb-12 border-t border-dashed border-white/[0.14] bg-[#09090b]/95 relative z-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
 
-        {/* Minimalist Contact Block */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 border-b border-white/[0.08]">
+        {/* Hand-Sketched Contact Block */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 border-b border-dashed border-white/[0.12]">
           <div className="max-w-xl">
             <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-3">
               {footerConfig?.eyebrow || '06 / Contact'}
@@ -104,10 +106,14 @@ export default function FooterAndContact({
         {/* Bottom Metadata & Socials */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 text-xs text-zinc-500 font-mono">
-            <SketchLogoMark className="w-5 h-5 shrink-0" />
-            <span>&copy; {CURRENT_YEAR} {personal.displayName || personal.name}</span>
+            <SketchLogoMark className="w-6 h-6 shrink-0" />
+            {brandLabel.trim().toLowerCase() === 'marco' ? (
+              <SketchWordmark className="h-4 w-auto" />
+            ) : (
+              <span className="text-zinc-300 font-semibold">{brandLabel}</span>
+            )}
             <span className="text-zinc-700">/</span>
-            <span>WUSL Applied Sciences</span>
+            <span>&copy; {CURRENT_YEAR} WUSL Applied Sciences</span>
             <span className="text-zinc-700">/</span>
             <a
               href="#/page/brand"

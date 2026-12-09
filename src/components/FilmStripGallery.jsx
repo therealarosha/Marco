@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Aperture } from 'lucide-react';
 import RichText from './RichText';
 import MediaRenderer from './MediaRenderer';
+import { SketchViewfinderFrame } from './SketchArt';
 
 export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
   const [activeFrame, setActiveFrame] = useState(0);
@@ -72,17 +73,8 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
 
               {!hasVideo && (
                 <>
-                  {/* Minimal Corner Viewfinder Marks */}
-                  <div className="absolute top-4 left-4 w-3 h-3 border-t border-l border-white/25 pointer-events-none" />
-                  <div className="absolute top-4 right-4 w-3 h-3 border-t border-r border-white/25 pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-white/25 pointer-events-none" />
-                  <div className="absolute bottom-4 right-4 w-3 h-3 border-b border-r border-white/25 pointer-events-none" />
-
-                  {/* Center Crosshair */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
-                    <div className="w-6 h-[1px] bg-white" />
-                    <div className="h-6 w-[1px] bg-white absolute" />
-                  </div>
+                  {/* Hand-Drawn Cinema Camera Viewfinder Overlay */}
+                  <SketchViewfinderFrame />
 
                   {/* Top HUD */}
                   <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-zinc-300">
@@ -109,7 +101,7 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
                   </div>
 
                   {/* Bottom Camera Specs HUD */}
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-300 pt-3 border-t border-white/[0.08]">
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-300 pt-3 border-t border-dashed border-white/[0.12]">
                     <div className="flex items-center gap-2">
                       <Aperture className="w-3.5 h-3.5 text-accent" />
                       <span>{currentFrame.gear}</span>

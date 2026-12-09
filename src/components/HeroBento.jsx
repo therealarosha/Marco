@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import TerminalWidget from './TerminalWidget';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
-import { SketchBridgeHorizon } from './SketchArt';
+import { SketchBridgeHorizon, SketchDisciplineGlyph } from './SketchArt';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
 
@@ -143,7 +143,7 @@ export default function HeroBento({
             </div>
 
             {heroButtons.length > 0 && (
-              <div className="mt-8 pt-5 border-t border-white/[0.06] flex flex-wrap items-center gap-4">
+              <div className="mt-8 pt-5 border-t border-dashed border-white/[0.12] flex flex-wrap items-center gap-4">
                 {heroButtons.map((btn) => (
                   <ActionButton key={btn.id || btn.label} button={btn} />
                 ))}
@@ -159,9 +159,12 @@ export default function HeroBento({
             className={`minimal-card ${cardRadius} p-6 flex flex-col justify-between`}
           >
             <div>
-              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-4">
-                {heroConfig?.academiaLabel || '02 / Academia'}
-              </span>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
+                  {heroConfig?.academiaLabel || '02 / Academia'}
+                </span>
+                <SketchDisciplineGlyph kind="atom" className="w-5 h-5 opacity-80" />
+              </div>
               <h3 className="text-base font-semibold text-white leading-snug">
                 {personal.university}
               </h3>
@@ -170,7 +173,7 @@ export default function HeroBento({
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/[0.06] space-y-2 text-xs">
+            <div className="mt-6 pt-4 border-t border-dashed border-white/[0.12] space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-zinc-500 font-mono">Degree</span>
                 <span className="text-zinc-200 font-medium">B.Sc. Applied Science</span>
@@ -190,9 +193,12 @@ export default function HeroBento({
             className={`minimal-card ${cardRadius} p-6 flex flex-col justify-between`}
           >
             <div>
-              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-4">
-                {heroConfig?.craftLabel || '03 / Craft & Lead'}
-              </span>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
+                  {heroConfig?.craftLabel || '03 / Craft & Lead'}
+                </span>
+                <SketchDisciplineGlyph kind="lens" className="w-5 h-5 opacity-80" />
+              </div>
               <h3 className="text-base font-semibold text-white leading-snug">
                 {heroConfig?.craftTitle || 'Cinema, Motion & Core Leadership'}
               </h3>
@@ -202,7 +208,7 @@ export default function HeroBento({
               </p>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+            <div className="mt-5 pt-4 border-t border-dashed border-white/[0.12] flex flex-wrap gap-1.5">
               {craftTools.map((tool, i) => (
                 <span
                   key={`${tool}-${i}`}
@@ -236,8 +242,8 @@ export default function HeroBento({
       )}
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
-        {/* Faint Suspension-Bridge & Optical Horizon Sketch */}
-        <div className="hidden lg:block pointer-events-none absolute -top-4 right-8 w-[420px] opacity-45 -z-10">
+        {/* Hand-Drawn Suspension-Bridge & Optical Horizon Sketch */}
+        <div className="pointer-events-none absolute -top-6 right-0 sm:right-8 w-64 sm:w-[440px] opacity-25 sm:opacity-50 -z-10">
           <SketchBridgeHorizon className="w-full h-auto" />
         </div>
 
@@ -264,8 +270,8 @@ export default function HeroBento({
           {bentoOrder.map((cardKey) => renderBentoCard(cardKey))}
         </div>
 
-        {/* Hairline Architectural Metadata Bar */}
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 border-y border-white/[0.08] divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
+        {/* Dashed Sketch Architectural Metadata Bar */}
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 border-y border-dashed border-white/[0.14] divide-y md:divide-y-0 md:divide-x divide-dashed divide-white/[0.12]">
           {stats.map((stat, idx) => (
             <div key={idx} className="py-5 px-4 first:pl-0">
               <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">

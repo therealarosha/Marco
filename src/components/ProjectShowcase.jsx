@@ -117,7 +117,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex flex-wrap gap-x-3 gap-y-1">
+                <div className="mt-6 pt-4 border-t border-dashed border-white/[0.12] flex flex-wrap gap-x-3 gap-y-1">
                   {project.techStack.map((tech, i) => (
                     <span key={i} className="text-[10px] font-mono text-zinc-500">
                       {tech}

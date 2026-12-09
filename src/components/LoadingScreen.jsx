@@ -1,6 +1,6 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { getDeviceProfile } from '../lib/deviceProfile';
-import { SketchLogoMark } from './SketchArt';
+import { SketchLogoMark, SketchWordmark } from './SketchArt';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
 
@@ -39,6 +39,8 @@ export default function LoadingScreen({
   const tagline = config?.tagline || 'VIBE CODING • CINEMA • APPLIED SCIENCE';
   const steps = style === 'sketch' ? SKETCH_STEPS : TELEMETRY_STEPS;
 
+  const uid = useId().replace(/:/g, '');
+  const hatchPatternId = `loader-hatch-${uid}`;
   const [exiting, setExiting] = useState(false);
   const rafRef = useRef(null);
   const counterRef = useRef(null);
@@ -96,7 +98,7 @@ export default function LoadingScreen({
       }
       if (sketchDotRef.current) {
         const dotP = Math.max(0, Math.min(1, (eased - 0.62) / 0.28));
-        sketchDotRef.current.setAttribute('r', (9.5 * dotP).toFixed(2));
+        sketchDotRef.current.setAttribute('r', (8.2 * dotP).toFixed(2));
       }
       if (sketchDotOrbitRef.current) {
         const orbitP = Math.max(0, Math.min(1, (eased - 0.72) / 0.24));
@@ -173,46 +175,56 @@ export default function LoadingScreen({
               <svg
                 viewBox="0 0 120 120"
                 fill="none"
-                className="w-36 h-36 sm:w-44 sm:h-44 overflow-visible"
+                className="w-40 h-40 sm:w-48 sm:h-48 overflow-visible"
                 aria-hidden="true"
               >
-                {/* Faint Architectural Drafting Crosshairs */}
-                <path
-                  d="M6 26 H18 M102 26 H114 M6 94 H18 M102 94 H114 M26 6 V18 M94 6 V18 M26 102 V114 M94 102 V114"
-                  stroke="#FAFAFA"
-                  strokeOpacity="0.22"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-                {/* Faint Horizon Guide */}
-                <path
-                  d="M2 60 H14 M106 60 H118"
-                  stroke="var(--accent, #FF4D00)"
-                  strokeOpacity="0.32"
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                  strokeLinecap="round"
-                />
+                <defs>
+                  <pattern
+                    id={hatchPatternId}
+                    width="5.2"
+                    height="5.2"
+                    patternTransform="rotate(42)"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <rect width="5.2" height="5.2" fill="#FAFAFA" fillOpacity="0.18" />
+                    <line x1="0" y1="0" x2="0" y2="5.2" stroke="#FAFAFA" strokeOpacity="0.88" strokeWidth="1.4" />
+                    <line x1="2.6" y1="0" x2="2.6" y2="5.2" stroke="#FAFAFA" strokeOpacity="0.45" strokeWidth="0.9" />
+                    <line x1="0" y1="2.4" x2="5.2" y2="2.4" stroke="#FAFAFA" strokeOpacity="0.2" strokeWidth="0.6" />
+                  </pattern>
+                </defs>
+
+                {/* Architectural Construction Guidelines & X Diagonals */}
+                <g opacity="0.28">
+                  <path
+                    d="M4 20 H116 M4 100 H116 M20 4 V116 M100 4 V116 M22 22 L98 98 M98 22 L22 98"
+                    stroke="#FAFAFA"
+                    strokeWidth="0.8"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="60" cy="60" r="46" stroke="#FAFAFA" strokeWidth="0.7" strokeDasharray="3 3" />
+                </g>
+
                 {/* Hand-Drawn Rounded Frame */}
                 <path
                   ref={sketchBoxRef}
                   pathLength="100"
                   strokeDasharray="100"
                   strokeDashoffset="100"
-                  d="M28 14 C50 13, 72 14.6, 92 14 C101 14.2, 106 19, 106 28 C106.8 50, 105.4 72, 106 92 C105.8 101, 101 106, 92 106 C70 106.8, 48 105.4, 28 106 C19 105.8, 14 101, 14 92 C13.2 70, 14.6 48, 14 28 C14.2 19, 19 14.2, 28 14 Z"
+                  d="M36 20 C54 19.2, 68 20.6, 84 20 C94 20.2, 100 26, 100 36 C100.6 54, 99.4 68, 100 84 C99.8 94, 94 100, 84 100 C66 100.6, 52 99.4, 36 100 C26 99.8, 20 94, 20 84 C19.4 66, 20.6 52, 20 36 C20.2 26, 26 20.2, 36 20 Z"
                   fill="#09090b"
-                  fillOpacity="0.85"
+                  fillOpacity="0.88"
                   stroke="#FAFAFA"
-                  strokeOpacity="0.6"
-                  strokeWidth="2.2"
+                  strokeOpacity="0.74"
+                  strokeWidth="2.1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Sketched Geometric M Outline + Reveal Fill */}
+
+                {/* Pencil-Hatched Geometric M Fill Reveal + Crisp Outline Draw */}
                 <path
                   ref={sketchMFillRef}
-                  d="M36 82 L36.5 37 L46 37.3 L60 62 L74 37 L83.5 37.3 L84 82 L74.5 82 L74.2 54 L61.8 77.5 L58.2 77.5 L45.8 54 L45.5 82 Z"
-                  fill="#FAFAFA"
+                  d="M34 83 V38 H44 L57 62 L70 38 H80 V83 H71 V54 L59.2 75.5 H54.8 L43 54 V83 Z"
+                  fill={`url(#${hatchPatternId})`}
                   fillOpacity="0"
                 />
                 <path
@@ -220,37 +232,42 @@ export default function LoadingScreen({
                   pathLength="100"
                   strokeDasharray="100"
                   strokeDashoffset="100"
-                  d="M36 82 L36.5 37 L46 37.3 L60 62 L74 37 L83.5 37.3 L84 82 L74.5 82 L74.2 54 L61.8 77.5 L58.2 77.5 L45.8 54 L45.5 82 Z"
+                  d="M34 83 V38 H44 L57 62 L70 38 H80 V83 H71 V54 L59.2 75.5 H54.8 L43 54 V83 Z"
                   stroke="#FAFAFA"
-                  strokeWidth="1.8"
+                  strokeWidth="1.85"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Signal Orange Tally Dot Stamp */}
+
+                {/* Signal Orange Tally Dot Stamp + Dashed Orbit */}
                 <circle
                   ref={sketchDotRef}
-                  cx="87"
-                  cy="33"
+                  cx="88"
+                  cy="31"
                   r="0"
                   fill="var(--accent, #FF4D00)"
                 />
                 <circle
                   ref={sketchDotOrbitRef}
-                  cx="87"
-                  cy="33"
-                  r="12"
+                  cx="88"
+                  cy="31"
+                  r="11.5"
                   stroke="var(--accent, #FF4D00)"
                   strokeWidth="1.2"
-                  strokeDasharray="5 4"
+                  strokeDasharray="5 3"
                   style={{ opacity: 0 }}
                 />
               </svg>
 
-              <div className="mt-5 flex items-baseline gap-3">
-                <span className="font-bold text-2xl sm:text-3xl tracking-tight text-white">
-                  {brandName}
-                  <span className="text-accent">.</span>
-                </span>
+              <div className="mt-4 flex items-center gap-3">
+                {brandName.trim().toLowerCase() === 'marco' ? (
+                  <SketchWordmark className="h-7 sm:h-8 w-auto" />
+                ) : (
+                  <span className="font-bold text-2xl sm:text-3xl tracking-tight text-white">
+                    {brandName}
+                    <span className="text-accent">.</span>
+                  </span>
+                )}
                 <span className="text-zinc-700 font-mono">/</span>
                 <span className="font-mono text-lg sm:text-xl font-semibold tracking-tight text-zinc-300 tabular-nums">
                   <span ref={counterRef}>000</span>

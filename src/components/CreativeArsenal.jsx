@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import RichText from './RichText';
-import { SketchUnderline } from './SketchArt';
+import { SketchUnderline, SketchDisciplineGlyph } from './SketchArt';
 
 export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
   const [activeTab, setActiveTab] = useState('tech');
@@ -32,19 +32,25 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-6 border-b border-dashed border-white/[0.12]">
+          <div className="flex flex-wrap items-center gap-6 border-b border-dashed border-white/[0.12]">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`pb-3 text-xs font-mono transition-colors relative ${
+                  className={`pb-3 text-xs font-mono transition-colors relative inline-flex items-center gap-2 ${
                     isActive
                       ? 'text-white font-medium'
                       : 'text-zinc-500 hover:text-zinc-300'
                   }`}
                 >
+                  <SketchDisciplineGlyph
+                    kind={tab.id}
+                    className={`w-4 h-4 shrink-0 transition-opacity ${
+                      isActive ? 'opacity-100' : 'opacity-55'
+                    }`}
+                  />
                   <span>{tab.label}</span>
                   {isActive && (
                     <SketchUnderline className="absolute -bottom-1 left-0 w-full h-2 pointer-events-none" />
