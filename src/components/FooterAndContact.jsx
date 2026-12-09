@@ -3,10 +3,16 @@ import { Mail, Copy, Check, ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
+import { SketchLogoMark } from './SketchArt';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function FooterAndContact({ personal, footerConfig, isPreview = false }) {
+export default function FooterAndContact({
+  personal,
+  footerConfig,
+  isPreview = false,
+  onOpenBrand = null,
+}) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -26,7 +32,7 @@ export default function FooterAndContact({ personal, footerConfig, isPreview = f
   ]).filter((b) => b.visible !== false);
 
   return (
-    <footer id="contact" className="pt-20 pb-12 border-t border-white/[0.08] bg-[#09090b]/90 relative z-10">
+    <footer id="contact" className="pt-20 pb-12 border-t border-white/[0.08] bg-[#09090b]/95 relative z-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
 
         {/* Minimalist Contact Block */}
@@ -97,10 +103,24 @@ export default function FooterAndContact({ personal, footerConfig, isPreview = f
 
         {/* Bottom Metadata & Socials */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3 text-xs text-zinc-500 font-mono">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 text-xs text-zinc-500 font-mono">
+            <SketchLogoMark className="w-5 h-5 shrink-0" />
             <span>&copy; {CURRENT_YEAR} {personal.displayName || personal.name}</span>
             <span className="text-zinc-700">/</span>
             <span>WUSL Applied Sciences</span>
+            <span className="text-zinc-700">/</span>
+            <a
+              href="#/page/brand"
+              onClick={(e) => {
+                if (onOpenBrand) {
+                  e.preventDefault();
+                  onOpenBrand();
+                }
+              }}
+              className="text-zinc-400 hover:text-accent transition-colors"
+            >
+              Brand
+            </a>
             {!isPreview && (
               <>
                 <span className="text-zinc-700">/</span>

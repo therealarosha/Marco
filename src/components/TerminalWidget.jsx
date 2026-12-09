@@ -51,7 +51,7 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
   }, [history]);
 
   return (
-    <div className={`h-full flex flex-col bg-[#0c0c0e] ${radiusClass} border border-white/[0.08] overflow-hidden font-mono text-xs`}>
+    <div className={`relative h-full flex flex-col minimal-card ${radiusClass} overflow-hidden font-mono text-xs`}>
       {/* Terminal Header */}
       <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/[0.06]">
         <div className="flex items-center gap-2">

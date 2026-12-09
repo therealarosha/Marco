@@ -34,7 +34,7 @@ rules_version = '2';
 //   - leadershipPillars: list<map> (required, 1..8 items)
 //   - siteConfig: map (required, exact keys: theme, loader, lottie, sections, navbar, hero, footer, pages)
 //       - theme: map (accentColor hex, cardRadius in allowed Tailwind radius values, showDotGrid bool)
-//       - loader: map (enabled bool, style in ['telemetry','shutter','lottie'],
+//       - loader: map (enabled bool, style in ['sketch','telemetry','shutter','lottie'],
 //                      durationMs 500..5000, oncePerSession bool, tagline <= 200 chars,
 //                      lottiePreset <= 50 chars, lottieUrl '' or http(s))
 //       - lottie: map (enabled bool, sourceType in ['preset','url','json'], preset <= 50 chars,
@@ -227,7 +227,7 @@ service cloud.firestore {
         && hasOnlyAllowedFields(loader, keys)
         && hasRequiredFields(loader, keys)
         && loader.enabled is bool
-        && loader.style in ['telemetry', 'shutter', 'lottie']
+        && loader.style in ['sketch', 'telemetry', 'shutter', 'lottie']
         && loader.durationMs is number && loader.durationMs >= 500 && loader.durationMs <= 5000
         && loader.oncePerSession is bool
         && isBoundedString(loader.tagline, 0, 200)

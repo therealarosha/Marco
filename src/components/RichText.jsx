@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { SketchUnderline } from './SketchArt';
 
 const TOKEN_REGEX =
   /(==[^=]+==|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|mailto:|#)[^)]+\))/g;
@@ -22,9 +23,18 @@ function RichText({ text = '' }) {
         if (!part) return null;
 
         if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
+          const inner = part.slice(2, -2);
+          if (inner.trim().length > 2) {
+            return (
+              <span key={idx} className="relative inline-block text-accent pb-0.5">
+                <span>{inner}</span>
+                <SketchUnderline className="absolute left-0 -bottom-0.5 w-full h-2 pointer-events-none" />
+              </span>
+            );
+          }
           return (
             <span key={idx} className="text-accent">
-              {part.slice(2, -2)}
+              {inner}
             </span>
           );
         }

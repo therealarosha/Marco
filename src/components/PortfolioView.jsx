@@ -7,6 +7,8 @@ import FilmStripGallery from './FilmStripGallery';
 import LeadershipSection from './LeadershipSection';
 import FooterAndContact from './FooterAndContact';
 import CustomPageView from './CustomPageView';
+import { SketchDivider } from './SketchArt';
+import { defaultBrandPage } from '../data/portfolioData';
 import { applyThemeToRoot } from '../lib/themeUtils';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
@@ -87,7 +89,8 @@ export default function PortfolioView({
     ? pages.find(
         (p) =>
           p.slug === activePageSlug && (isPreview || p.published !== false)
-      ) || null
+      ) ||
+      (activePageSlug === 'brand' ? defaultBrandPage : null)
     : null;
 
   const handleGoHome = () => {
@@ -95,6 +98,15 @@ export default function PortfolioView({
       onNavigatePage(null);
     } else {
       window.location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleOpenBrand = () => {
+    if (isPreview && onNavigatePage) {
+      onNavigatePage('brand');
+    } else {
+      window.location.hash = '#/page/brand';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -142,6 +154,7 @@ export default function PortfolioView({
             leadershipPillars={content.leadershipPillars}
             sectionMeta={sec}
             theme={theme}
+            onOpenBrand={handleOpenBrand}
           />
         );
       default:
@@ -153,7 +166,9 @@ export default function PortfolioView({
     <div
       className={`${
         isPreview ? 'min-h-full' : 'min-h-screen'
-      } bg-[#09090b] text-zinc-100 relative selection:bg-accent/25 selection:text-white overflow-x-hidden`}
+      } ${
+        theme.showDotGrid !== false ? 'bg-drafting-grid' : 'bg-[#09090b]'
+      } text-zinc-100 relative selection:bg-accent/25 selection:text-white overflow-x-hidden`}
     >
       {!deferAnimations && lottieConfig.enabled && lottieConfig.scope !== 'hero' && (
         <Suspense fallback={null}>
@@ -202,6 +217,11 @@ export default function PortfolioView({
               hidden={sec.visible === false}
               offscreenOptimize={sec.id !== 'hero'}
             >
+              {sec.id !== 'hero' && (
+                <div className="max-w-6xl mx-auto px-5 sm:px-8">
+                  <SketchDivider />
+                </div>
+              )}
               {renderSection(sec)}
             </PreviewSelectableBlock>
           ))
@@ -220,6 +240,7 @@ export default function PortfolioView({
           personal={content.personal}
           footerConfig={siteConfig.footer}
           isPreview={isPreview}
+          onOpenBrand={handleOpenBrand}
         />
       </PreviewSelectableBlock>
     </div>

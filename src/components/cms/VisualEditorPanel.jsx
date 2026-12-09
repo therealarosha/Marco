@@ -1019,7 +1019,7 @@ export default function VisualEditorPanel({
                 Animation Style
               </span>
               <select
-                value={loaderCfg.style || 'telemetry'}
+                value={loaderCfg.style || 'sketch'}
                 onChange={(e) =>
                   updateSiteConfig((sc) => ({
                     ...sc,
@@ -1028,7 +1028,8 @@ export default function VisualEditorPanel({
                 }
                 className="w-full px-3 py-2 rounded-lg bg-[#09090b] border border-white/[0.1] text-xs text-zinc-100 focus:border-accent focus:outline-none"
               >
-                <option value="telemetry">Telemetry Counter & Shutter Split</option>
+                <option value="sketch">Hand-Drawn M. Ink Reveal (Brand)</option>
+                <option value="telemetry">Telemetry Counter &amp; Shutter Split</option>
                 <option value="shutter">Aperture Iris Ring Spin</option>
                 <option value="lottie">Lottie Vector Preloader</option>
               </select>

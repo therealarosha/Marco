@@ -6,7 +6,7 @@ import { estimateJsonKb } from './mediaUtils';
 
 const COLLECTION_NAME = 'portfolio';
 const DOC_ID = 'content';
-const CACHE_KEY = 'marco_portfolio_cache_v1';
+const CACHE_KEY = 'marco_portfolio_cache_v2';
 
 function cloneObj(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -60,9 +60,10 @@ function mergeSiteConfig(remoteConfig) {
         ? remoteConfig.footer.buttons
         : cloneObj(base.footer.buttons),
     },
-    pages: Array.isArray(remoteConfig.pages)
-      ? remoteConfig.pages
-      : cloneObj(base.pages),
+    pages:
+      Array.isArray(remoteConfig.pages) && remoteConfig.pages.length > 0
+        ? remoteConfig.pages
+        : cloneObj(base.pages),
   };
 }
 
@@ -235,9 +236,9 @@ function sanitizeSiteConfig(rawConfig) {
   const rawFooter = merged.footer || {};
 
   const cardRadius = String(rawTheme.cardRadius ?? 'rounded-xl');
-  const loaderStyle = ['telemetry', 'shutter', 'lottie'].includes(rawLoader.style)
+  const loaderStyle = ['sketch', 'telemetry', 'shutter', 'lottie'].includes(rawLoader.style)
     ? rawLoader.style
-    : 'telemetry';
+    : 'sketch';
   const durationNum = Number(rawLoader.durationMs);
   const durationMs = Number.isFinite(durationNum)
     ? Math.min(5000, Math.max(500, durationNum))

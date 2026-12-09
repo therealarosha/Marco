@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { SketchLogoMark } from './SketchArt';
 
 export default function Navbar({
   personal,
@@ -71,12 +72,13 @@ export default function Navbar({
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between">
-          {/* Minimal Wordmark */}
+          {/* Minimal Wordmark & Title-Bar Emblem */}
           <a
             href="#"
             onClick={(e) => handleLinkClick(e, { href: '#' })}
-            className="group flex items-baseline gap-2.5"
+            className="group flex items-center gap-2.5"
           >
+            <SketchLogoMark className="w-6 h-6 shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <span className="font-bold text-base tracking-tight text-white">
               {brandName}
               <span className="text-accent">.</span>

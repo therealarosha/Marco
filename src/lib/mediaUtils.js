@@ -62,7 +62,9 @@ export function parseVideoSource(rawUrl) {
 export function normalizeImageUrl(rawUrl) {
   const url = String(rawUrl || '').trim();
   if (!url) return '';
-  if (url.startsWith('data:image/')) return url;
+  if (url.startsWith('data:image/') || url.startsWith('./') || url.startsWith('/')) {
+    return url;
+  }
 
   const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (driveMatch) {

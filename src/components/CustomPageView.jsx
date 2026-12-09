@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import RichText from './RichText';
 import MediaRenderer from './MediaRenderer';
 import ActionButton from './ActionButton';
+import { SketchDivider } from './SketchArt';
 
 const ASPECT_MAP = {
   '16:9': 'aspect-video',
@@ -174,17 +175,7 @@ export default function CustomPageView({
       }
 
       case 'divider':
-        return (
-          <div className="py-2 flex items-center gap-4">
-            <div className="h-[1px] flex-1 bg-white/[0.08]" />
-            {block.label && (
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-                {block.label}
-              </span>
-            )}
-            {block.label && <div className="h-[1px] flex-1 bg-white/[0.08]" />}
-          </div>
-        );
+        return <SketchDivider label={block.label || ''} />;
 
       default:
         return null;
@@ -203,7 +194,7 @@ export default function CustomPageView({
           <span>Back to Home</span>
         </button>
 
-        <header className="mb-12 max-w-3xl">
+        <header className="mb-10 max-w-3xl">
           {page.eyebrow && (
             <span className="text-[11px] font-mono text-accent uppercase tracking-widest block mb-3">
               {page.eyebrow}
@@ -217,6 +208,9 @@ export default function CustomPageView({
               <RichText text={page.subtitle} />
             </p>
           )}
+          <div className="mt-8">
+            <SketchDivider label={page.slug ? `DOSSIER // ${page.slug.toUpperCase()}` : ''} />
+          </div>
         </header>
 
         <div className="space-y-10">

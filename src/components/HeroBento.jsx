@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import TerminalWidget from './TerminalWidget';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
+import { SketchBridgeHorizon } from './SketchArt';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
 
@@ -235,6 +236,11 @@ export default function HeroBento({
       )}
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+        {/* Faint Suspension-Bridge & Optical Horizon Sketch */}
+        <div className="hidden lg:block pointer-events-none absolute -top-4 right-8 w-[420px] opacity-45 -z-10">
+          <SketchBridgeHorizon className="w-full h-auto" />
+        </div>
+
         {/* Minimalist Editorial Header */}
         <div className="mb-12 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-5">

@@ -1,3 +1,93 @@
+export const defaultBrandPage = {
+  id: "page-brand",
+  slug: "brand",
+  navLabel: "Brand",
+  title: "Built on Endurance. Shipped with ==Restraint==.",
+  eyebrow: "00 // MARCO BRAND MANIFESTO",
+  subtitle: "Named after the character Marco in Arthur Miller's drama A View from the Bridge—living up to every technical, creative, and leadership commitment undertaken.",
+  showInNav: true,
+  published: true,
+  blocks: [
+    {
+      id: "brand-hero-art",
+      type: "photo",
+      imageUrl: "./brand/marco-origin-sketch.jpg",
+      caption: "ORIGIN // Cross the bridge with purpose. Build what endures. — Hand-drawn chalk & ink edition.",
+      aspect: "16:9",
+      monochrome: false
+    },
+    {
+      id: "brand-origin-text",
+      type: "text",
+      align: "left",
+      heading: "From the Stage to ==the Studio==",
+      body: "MARCO is not an abstract tech label. Its name is forged directly from portraying **Marco** in Arthur Miller's tragedy *A View from the Bridge*.\n\nIn the play, Marco crosses the water with nothing to prove in loud words and everything to carry in quiet duty. He is defined by endurance, dignity under pressure, and an unshakeable covenant with what he came to do—lifting the chair with one calm, decisive hand rather than wasting breath on ego.\n\nThat exact resolve drives MARCO today at the **Faculty of Applied Sciences, Wayamba University of Sri Lanka (WUSL)**: whatever software build, documentary cut, motion system, or student initiative we undertake, we see it through cleanly to completion."
+    },
+    {
+      id: "brand-div-pillars",
+      type: "divider",
+      label: "01 // FOUR PILLARS"
+    },
+    {
+      id: "brand-pillars-art",
+      type: "photo",
+      imageUrl: "./brand/marco-pillars-sketch.jpg",
+      caption: "RESOLVE • RIGOR • VELOCITY • CINEMA — Architectural chalk grid across engineering, applied science, and 24fps craft.",
+      aspect: "16:9",
+      monochrome: false
+    },
+    {
+      id: "brand-pillars-text",
+      type: "text",
+      align: "left",
+      heading: "One Discipline, Four ==Lenses==",
+      body: "**01 / RESOLVE** — Commitments are sacred. Whether debugging an edge-case production bug late into the night or re-cutting an edit until the frame lands on beat, follow-through is non-negotiable.\n\n**02 / RIGOR** — Grounded in Applied Science analytical thinking at WUSL. Systems are decomposed logically before a single line or keyframe is placed.\n\n**03 / VELOCITY** — High-speed execution through **Vibe Coding**—pairing AI velocity with React, Vite, and Python to turn real-world friction into shipped tools.\n\n**04 / CINEMA** — 24fps pacing and minimalist restraint across Premiere Pro, After Effects, DaVinci Resolve, and Sony Alpha photography. Remove everything that does not serve the story."
+    },
+    {
+      id: "brand-div-identity",
+      type: "divider",
+      label: "02 // VISUAL SYSTEM"
+    },
+    {
+      id: "brand-sheet-art",
+      type: "photo",
+      imageUrl: "./brand/marco-brand-sheet.jpg",
+      caption: "SPEC SHEET // Title-bar M. tally mark, Obsidian #09090B surface, Signal Orange #FF4D00 accent, Plus Jakarta Sans & JetBrains Mono.",
+      aspect: "16:9",
+      monochrome: false
+    },
+    {
+      id: "brand-spec-text",
+      type: "text",
+      align: "left",
+      heading: "Palette, Type & ==Title-Bar Emblem==",
+      body: "The MARCO identity pairs **Obsidian Void** (`#09090b`) and **Matte Carbon** (`#101012`) surfaces with crisp **Chalk White** (`#FAFAFA`) typography (`Plus Jakarta Sans` + `JetBrains Mono`) and a single deliberate signal color: **Signal Orange** (`#FF4D00`)—rendered as the active tally dot above the hand-drawn `M.` emblem."
+    },
+    {
+      id: "brand-cta-buttons",
+      type: "buttons",
+      buttons: [
+        {
+          id: "btn-brand-work",
+          label: "Explore Selected Work",
+          href: "#projects",
+          variant: "accent",
+          icon: "arrow",
+          visible: true
+        },
+        {
+          id: "btn-brand-contact",
+          label: "Collaborate With MARCO",
+          href: "#contact",
+          variant: "outline",
+          icon: "mail",
+          visible: true
+        }
+      ]
+    }
+  ]
+};
+
 export const portfolioData = {
   personal: {
     name: "Marco",
@@ -186,7 +276,7 @@ export const portfolioData = {
     },
     loader: {
       enabled: true,
-      style: "telemetry",
+      style: "sketch",
       durationMs: 1450,
       oncePerSession: false,
       tagline: "VIBE CODING • CINEMA • APPLIED SCIENCE",
@@ -288,6 +378,6 @@ export const portfolioData = {
         { id: "btn-copy", label: "", action: "copy", href: "", variant: "outline", visible: true }
       ]
     },
-    pages: []
+    pages: [defaultBrandPage]
   }
 };
