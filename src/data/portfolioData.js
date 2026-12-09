@@ -340,8 +340,8 @@ export const portfolioData = {
     ],
     navbar: {
       brandText: "",
-      showUniversityTag: true,
-      universityTag: "/ WUSL",
+      showUniversityTag: false,
+      universityTag: "",
       showCta: true,
       ctaLabel: "Collaborate",
       ctaHref: "#contact",

@@ -22,8 +22,10 @@ export default function Navbar({
   }, [isPreview]);
 
   const brandName = navbarConfig?.brandText?.trim() || personal.displayName || personal.name;
-  const showUniversityTag = navbarConfig?.showUniversityTag !== false;
-  const universityTag = navbarConfig?.universityTag || '/ WUSL';
+  const rawUniversityTag = String(navbarConfig?.universityTag ?? '').trim();
+  const universityTag =
+    rawUniversityTag === '/ WUSL' || rawUniversityTag === 'WUSL' ? '' : rawUniversityTag;
+  const showUniversityTag = Boolean(navbarConfig?.showUniversityTag) && Boolean(universityTag);
   const showCta = navbarConfig?.showCta !== false;
   const ctaLabel = navbarConfig?.ctaLabel || 'Collaborate';
   const ctaHref = navbarConfig?.ctaHref || '#contact';

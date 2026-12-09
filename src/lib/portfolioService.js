@@ -33,13 +33,24 @@ function mergeSiteConfig(remoteConfig) {
     sections: Array.isArray(remoteConfig.sections)
       ? remoteConfig.sections
       : cloneObj(base.sections),
-    navbar: {
-      ...base.navbar,
-      ...(remoteConfig.navbar || {}),
-      links: Array.isArray(remoteConfig.navbar?.links)
-        ? remoteConfig.navbar.links
-        : cloneObj(base.navbar.links),
-    },
+    navbar: (() => {
+      const mergedNav = {
+        ...base.navbar,
+        ...(remoteConfig.navbar || {}),
+        links: Array.isArray(remoteConfig.navbar?.links)
+          ? remoteConfig.navbar.links
+          : cloneObj(base.navbar.links),
+      };
+      const rawTag = String(mergedNav.universityTag ?? '').trim();
+      if (rawTag === '/ WUSL' || rawTag === 'WUSL') {
+        return {
+          ...mergedNav,
+          showUniversityTag: false,
+          universityTag: '',
+        };
+      }
+      return mergedNav;
+    })(),
     hero: {
       ...base.hero,
       ...(remoteConfig.hero || {}),
