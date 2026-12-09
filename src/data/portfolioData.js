@@ -90,10 +90,10 @@ export const defaultBrandPage = {
 
 export const portfolioData = {
   personal: {
-    name: "Marco",
-    displayName: "Marco",
-    headline: "Vibe Coder, Creative Technologist & Multidisciplinary Artist",
-    subheadline: "Applied Science undergraduate at Wayamba University of Sri Lanka (WUSL). Building practical software solutions, cutting cinematic edits, and leading teams.",
+    name: "Arosha Dissanayaka",
+    displayName: "Arosha Dissanayaka",
+    headline: "Founder of MARCO. — Vibe Coder, Creative Technologist & Multidisciplinary Artist",
+    subheadline: "Applied Science undergraduate at Wayamba University of Sri Lanka (WUSL). Engineering practical software, directing cinema, crafting motion graphics, and leading teams.",
     university: "Wayamba University of Sri Lanka (WUSL)",
     faculty: "Faculty of Applied Sciences",
     statusBadge: "Available for collaborations",
@@ -121,7 +121,7 @@ export const portfolioData = {
   },
 
   stats: [
-    { label: "Institution", value: "WUSL", detail: "Applied Sciences" },
+    { label: "Brand", value: "MARCO.", detail: "Built to Finish" },
     { label: "Discipline", value: "Code + Film", detail: "Logic & Aesthetics" },
     { label: "Works", value: "35+", detail: "Apps, Cuts & Visuals" },
     { label: "Core", value: "Leadership", detail: "Direction & Impact" }
@@ -339,7 +339,7 @@ export const portfolioData = {
       }
     ],
     navbar: {
-      brandText: "",
+      brandText: "Marco",
       showUniversityTag: false,
       universityTag: "",
       showCta: true,
@@ -355,11 +355,11 @@ export const portfolioData = {
     },
     hero: {
       headline: "Engineering solutions through ==Vibe Coding==, shaped by cinematic craft.",
-      subheadline: "==MARCO.== — Built on quiet resolve and 24fps restraint. Engineering practical software, directing cinema, crafting motion design, and leading teams from concept to ship.",
+      subheadline: "==MARCO.== — Software engineering, documentary cinema, 2D motion design, and creative leadership built with quiet resolve and 24fps restraint.",
       bentoOrder: ["profile", "academia", "craft", "terminal"],
-      profileLabel: "01 / Behind MARCO",
-      academiaLabel: "02 / Academia",
-      craftLabel: "03 / Craft & Lead",
+      profileLabel: "01 / What We Do",
+      academiaLabel: "02 / Studio Standard",
+      craftLabel: "03 / Craft & Direction",
       craftTitle: "Cinema, Motion & Core Leadership",
       craftDesc: "Video editing, photography, 2D motion graphics, and leading teams from concept to ship.",
       craftTools: ["Premiere Pro", "After Effects", "DaVinci", "Sony Alpha", "Illustrator"],

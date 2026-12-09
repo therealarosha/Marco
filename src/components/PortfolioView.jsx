@@ -7,6 +7,7 @@ import FilmStripGallery from './FilmStripGallery';
 import LeadershipSection from './LeadershipSection';
 import FooterAndContact from './FooterAndContact';
 import CustomPageView from './CustomPageView';
+import PersonalProfileSection from './PersonalProfileSection';
 import { SketchDivider } from './SketchArt';
 import { defaultBrandPage } from '../data/portfolioData';
 import { applyThemeToRoot } from '../lib/themeUtils';
@@ -29,6 +30,8 @@ function PreviewSelectableBlock({
   }
 
   const isSelected = selectedBlock === blockId;
+
+  const brandName = siteConfig.navbar?.brandText?.trim() || 'Marco';
 
   return (
     <div
@@ -162,6 +165,8 @@ export default function PortfolioView({
     }
   };
 
+  const brandName = siteConfig.navbar?.brandText?.trim() || 'Marco';
+
   return (
     <div
       className={`${
@@ -187,7 +192,6 @@ export default function PortfolioView({
         onSelectBlock={onSelectBlock}
       >
         <Navbar
-          personal={content.personal}
           navbarConfig={siteConfig.navbar}
           pages={pages}
           isPreview={isPreview}
@@ -207,25 +211,40 @@ export default function PortfolioView({
             onSelectBlockIndex={onSelectPageBlockIndex}
           />
         ) : (
-          sections.map((sec) => (
-            <PreviewSelectableBlock
-              key={sec.id}
-              blockId={sec.id}
-              label={sec.label}
-              isPreview={isPreview}
-              selectedBlock={selectedBlock}
-              onSelectBlock={onSelectBlock}
-              hidden={sec.visible === false}
-              offscreenOptimize={sec.id !== 'hero'}
-            >
-              {sec.id !== 'hero' && (
-                <div className="max-w-6xl mx-auto px-5 sm:px-8">
-                  <SketchDivider />
-                </div>
-              )}
-              {renderSection(sec)}
-            </PreviewSelectableBlock>
-          ))
+          <>
+            {sections.map((sec) => (
+              <PreviewSelectableBlock
+                key={sec.id}
+                blockId={sec.id}
+                label={sec.label}
+                isPreview={isPreview}
+                selectedBlock={selectedBlock}
+                onSelectBlock={onSelectBlock}
+                hidden={sec.visible === false}
+                offscreenOptimize={sec.id !== 'hero'}
+              >
+                {sec.id !== 'hero' && (
+                  <div className="max-w-6xl mx-auto px-5 sm:px-8">
+                    <SketchDivider />
+                  </div>
+                )}
+                {renderSection(sec)}
+              </PreviewSelectableBlock>
+            ))}
+
+            {/* Personal Profile at Bottom of Home Page under the MARCO brand */}
+            <div className="cv-auto">
+              <div className="max-w-6xl mx-auto px-5 sm:px-8">
+                <SketchDivider label="06 // MEET THE FACE BEHIND MARCO" />
+              </div>
+              <PersonalProfileSection
+                personal={content.personal}
+                theme={theme}
+                showBrandLink
+                onOpenBrand={handleOpenBrand}
+              />
+            </div>
+          </>
         )}
       </main>
 
@@ -240,6 +259,7 @@ export default function PortfolioView({
         <FooterAndContact
           personal={content.personal}
           footerConfig={siteConfig.footer}
+          brandName={brandName}
           isPreview={isPreview}
           onOpenBrand={handleOpenBrand}
         />

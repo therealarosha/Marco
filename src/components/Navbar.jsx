@@ -3,7 +3,6 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SketchLogoMark, SketchWordmark } from './SketchArt';
 
 export default function Navbar({
-  personal,
   navbarConfig,
   pages = [],
   isPreview = false,
@@ -21,7 +20,7 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isPreview]);
 
-  const brandName = navbarConfig?.brandText?.trim() || personal.displayName || personal.name;
+  const brandName = navbarConfig?.brandText?.trim() || 'Marco';
   const rawUniversityTag = String(navbarConfig?.universityTag ?? '').trim();
   const universityTag =
     rawUniversityTag === '/ WUSL' || rawUniversityTag === 'WUSL' ? '' : rawUniversityTag;

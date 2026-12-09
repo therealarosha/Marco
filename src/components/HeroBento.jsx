@@ -87,9 +87,19 @@ export default function HeroBento({
   const headline =
     heroConfig?.headline ||
     'Engineering solutions through ==Vibe Coding==, shaped by cinematic craft.';
+  const rawSub = heroConfig?.subheadline;
+  const isLegacyPersonalHeroSub =
+    typeof rawSub === 'string' && rawSub.startsWith('Applied Science undergraduate at');
   const subheadline =
-    heroConfig?.subheadline ||
-    `Applied Science undergraduate at **${personal.university}**. Building practical applications, directing film & motion graphics, and leading teams.`;
+    (!rawSub || isLegacyPersonalHeroSub)
+      ? '==MARCO.== — Software engineering, documentary cinema, 2D motion design, and creative leadership built with quiet resolve and 24fps restraint.'
+      : rawSub;
+
+  const displayStats = (stats || []).map((st) =>
+    st?.label === 'Institution' && st?.value === 'WUSL'
+      ? { label: 'Brand', value: 'MARCO.', detail: 'Built to Finish' }
+      : st
+  );
 
   const heroButtons = (heroConfig?.buttons || [
     { id: 'btn-work', label: 'Selected Work', href: '#projects', variant: 'accent', icon: 'arrow', visible: true },
@@ -105,6 +115,16 @@ export default function HeroBento({
     ? heroConfig.craftTools
     : ['Premiere Pro', 'After Effects', 'DaVinci', 'Sony Alpha', 'Illustrator'];
 
+  const isLegacyProfileLabel =
+    !heroConfig?.profileLabel ||
+    heroConfig.profileLabel === '01 / Profile' ||
+    heroConfig.profileLabel === '01 / Behind MARCO';
+  const profileLabel = isLegacyProfileLabel ? '01 / What We Do' : heroConfig.profileLabel;
+
+  const isLegacyAcademiaLabel =
+    !heroConfig?.academiaLabel || heroConfig.academiaLabel === '02 / Academia';
+  const academiaLabel = isLegacyAcademiaLabel ? '02 / Studio Standard' : heroConfig.academiaLabel;
+
   const renderBentoCard = (key) => {
     switch (key) {
       case 'profile':
@@ -116,55 +136,37 @@ export default function HeroBento({
             <div>
               <div className="flex items-center justify-between mb-6">
                 <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
-                  {heroConfig?.profileLabel || '01 / Behind MARCO'}
+                  {profileLabel}
                 </span>
                 <span className="text-[11px] font-mono text-zinc-500">
-                  2026
+                  EST. 2026
                 </span>
               </div>
 
               <div className="flex items-center gap-3 mb-2">
                 <SketchLogoMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0" />
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
-                    <RichText text="Meet the face behind ==MARCO==" />
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+                    MARCO<span className="text-accent">.</span>
                   </h2>
-                  <p className="text-[11px] font-mono text-zinc-400">
-                    {personal.displayName || personal.name} &bull; {personal.location}
+                  <p className="text-[11px] font-mono text-zinc-400 mt-1">
+                    What we undertake, we finish.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 mb-5 flex items-center gap-2 font-mono text-xs sm:text-sm">
+              <div className="mt-4 mb-5 flex items-center gap-2 font-mono text-xs sm:text-sm">
                 <span className="text-accent">-&gt;</span>
                 <RoleRotator roles={roles} />
               </div>
 
               <div className="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                {personal.bio.map((para, i) => (
-                  <p key={i}>
-                    <RichText text={para} />
-                  </p>
-                ))}
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-dashed border-white/[0.1] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div>
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                    University
-                  </span>
-                  <span className="text-zinc-200 font-medium">
-                    {personal.university}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                    Faculty
-                  </span>
-                  <span className="text-zinc-200 font-medium">
-                    {personal.faculty}
-                  </span>
-                </div>
+                <p>
+                  <RichText text="==MARCO.== engineers practical software through **Vibe Coding**—shipping fast, resilient React, Vite, and cloud-backed web tools tailored to real workflows." />
+                </p>
+                <p>
+                  Alongside code, we direct documentary cinema, cut 24fps edits, craft 2D motion graphics, design visual identities, and lead multidisciplinary teams from brief to final ship.
+                </p>
               </div>
             </div>
 
@@ -187,25 +189,25 @@ export default function HeroBento({
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest">
-                  {heroConfig?.academiaLabel || '02 / Academia'}
+                  {academiaLabel}
                 </span>
                 <SketchDisciplineGlyph kind="atom" className="w-5 h-5 opacity-80" />
               </div>
               <h3 className="text-base font-semibold text-white leading-snug">
-                {personal.university}
+                Applied Rigor &amp; 24fps Restraint
               </h3>
-              <p className="text-xs text-zinc-400 mt-1.5">
-                {personal.faculty}
+              <p className="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                Systematic problem decomposition paired with clean minimalist craft in code, film, and design.
               </p>
             </div>
 
             <div className="mt-6 pt-4 border-t border-dashed border-white/[0.12] space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-zinc-500 font-mono">Degree</span>
-                <span className="text-zinc-200 font-medium">B.Sc. Applied Science</span>
+                <span className="text-zinc-500 font-mono">Practice</span>
+                <span className="text-zinc-200 font-medium">Code + Cinema</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-zinc-500 font-mono">Local Time</span>
+                <span className="text-zinc-500 font-mono">Studio Time</span>
                 <LocalClock />
               </div>
             </div>
@@ -298,7 +300,7 @@ export default function HeroBento({
 
         {/* Dashed Sketch Architectural Metadata Bar */}
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 border-y border-dashed border-white/[0.14] divide-y md:divide-y-0 md:divide-x divide-dashed divide-white/[0.12]">
-          {stats.map((stat, idx) => (
+          {displayStats.map((stat, idx) => (
             <div key={idx} className="py-5 px-4 first:pl-0">
               <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                 {stat.value}

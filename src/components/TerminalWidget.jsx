@@ -9,8 +9,10 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
   const [inputVal, setInputVal] = useState('');
   const terminalEndRef = useRef(null);
 
+  const fullName = personal?.displayName || personal?.name || 'Arosha Dissanayaka';
   const commandResponses = {
-    help: "Commands:\n  roles    — multidisciplinary profile\n  vibe     — approach to vibe coding\n  wusl     — academic background\n  stack    — code & cinema tools\n  leader   — leadership philosophy\n  contact  — reach out\n  clear    — clear output",
+    help: "Commands:\n  founder  — meet Arosha Dissanayaka\n  roles    — multidisciplinary profile\n  vibe     — approach to vibe coding\n  wusl     — academic background\n  stack    — code & cinema tools\n  leader   — leadership philosophy\n  contact  — reach out\n  clear    — clear output",
+    founder: `${fullName} — Founder of MARCO.\n${personal?.university || 'Wayamba University of Sri Lanka (WUSL)'}\n${personal?.faculty || 'Faculty of Applied Sciences'}`,
     roles: "Vibe Coder / Full-Stack Developer\nCinematographer / Video Editor\nMotion Graphics Artist / Graphic Designer\nApplied Science Undergrad @ WUSL\nLeader at Core",
     vibe: "Vibe Coding: shipping software at the speed of thought—pairing AI velocity with clean engineering and deliberate visual taste.",
     wusl: "Wayamba University of Sri Lanka (WUSL)\nFaculty of Applied Sciences — B.Sc. Undergraduate.\nFocus: analytical problem solving & real-world software.",
@@ -62,7 +64,7 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
             <span className="w-2 h-2 rounded-full bg-zinc-700 inline-block" />
           </div>
           <span className="text-[11px] text-zinc-500 ml-1.5">
-            vibe@wusl:~
+            marco@studio:~
           </span>
         </div>
         <span className="text-[10px] text-zinc-500 uppercase tracking-widest">
@@ -90,7 +92,7 @@ export default function TerminalWidget({ personal, radiusClass = 'rounded-xl' })
 
       {/* Quick Commands */}
       <div className="px-3.5 py-2 flex flex-wrap gap-1.5 border-t border-dashed border-white/[0.08]">
-        {['help', 'roles', 'vibe', 'wusl', 'stack', 'leader'].map((cmd) => (
+        {['help', 'founder', 'roles', 'vibe', 'stack', 'leader'].map((cmd) => (
           <button
             key={cmd}
             type="button"

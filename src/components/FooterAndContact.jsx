@@ -10,6 +10,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function FooterAndContact({
   personal,
   footerConfig,
+  brandName = 'Marco',
   isPreview = false,
   onOpenBrand = null,
 }) {
@@ -31,7 +32,8 @@ export default function FooterAndContact({
     { id: 'btn-copy', label: '', action: 'copy', href: '', variant: 'outline', icon: 'none', visible: true },
   ]).filter((b) => b.visible !== false);
 
-  const brandLabel = personal.displayName || personal.name || 'Marco';
+  const brandLabel = String(brandName || 'Marco').trim();
+  const founderName = personal.displayName || personal.name || 'Arosha Dissanayaka';
 
   return (
     <footer id="contact" className="pt-20 pb-12 border-t border-dashed border-white/[0.14] bg-[#09090b]/95 relative z-10">
@@ -113,7 +115,7 @@ export default function FooterAndContact({
               <span className="text-zinc-300 font-semibold">{brandLabel}</span>
             )}
             <span className="text-zinc-700">/</span>
-            <span>&copy; {CURRENT_YEAR} WUSL Applied Sciences</span>
+            <span>&copy; {CURRENT_YEAR} {founderName}</span>
             <span className="text-zinc-700">/</span>
             <a
               href="#/page/brand"

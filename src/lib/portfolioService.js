@@ -6,7 +6,7 @@ import { estimateJsonKb } from './mediaUtils';
 
 const COLLECTION_NAME = 'portfolio';
 const DOC_ID = 'content';
-const CACHE_KEY = 'marco_portfolio_cache_v2';
+const CACHE_KEY = 'marco_portfolio_cache_v3';
 
 function cloneObj(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -41,6 +41,9 @@ function mergeSiteConfig(remoteConfig) {
           ? remoteConfig.navbar.links
           : cloneObj(base.navbar.links),
       };
+      if (!String(mergedNav.brandText ?? '').trim()) {
+        mergedNav.brandText = base.navbar.brandText || 'Marco';
+      }
       const rawTag = String(mergedNav.universityTag ?? '').trim();
       if (rawTag === '/ WUSL' || rawTag === 'WUSL') {
         return {
@@ -82,10 +85,23 @@ function mergeWithDefaults(remote) {
   if (!remote || typeof remote !== 'object') {
     return cloneObj(defaultData);
   }
+  const rawName = String(remote.personal?.name ?? '').trim();
+  const rawDisplayName = String(remote.personal?.displayName ?? '').trim();
+  const isLegacyDefaultName =
+    rawName.toLowerCase() === 'marco' &&
+    (!rawDisplayName || rawDisplayName.toLowerCase() === 'marco');
+
   return {
     personal: {
       ...defaultData.personal,
       ...(remote.personal || {}),
+      ...(isLegacyDefaultName
+        ? {
+            name: defaultData.personal.name,
+            displayName: defaultData.personal.displayName,
+            headline: defaultData.personal.headline,
+          }
+        : {}),
       contacts: {
         ...defaultData.personal.contacts,
         ...(remote.personal?.contacts || {}),

@@ -1,10 +1,10 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight, GraduationCap, Mail, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import RichText from './RichText';
 import MediaRenderer from './MediaRenderer';
 import ActionButton from './ActionButton';
-import { SketchDisciplineGlyph, SketchDivider, SketchLogoMark } from './SketchArt';
-import { GithubIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
+import PersonalProfileSection from './PersonalProfileSection';
+import { SketchDisciplineGlyph, SketchDivider } from './SketchArt';
 import { parseVideoSource } from '../lib/mediaUtils';
 
 const ASPECT_MAP = {
@@ -247,7 +247,6 @@ export default function CustomPageView({
             };
 
             const personal = content?.personal || {};
-            const contacts = personal.contacts || {};
             const projects = Array.isArray(content?.projects) ? content.projects : [];
             const arsenal = content?.arsenal || {};
             const practiceLanes = [
@@ -271,148 +270,11 @@ export default function CustomPageView({
                     {/* Personal Information Under the Brand */}
                     <SketchDivider label="03 // PERSONAL PROFILE" />
 
-                    <section aria-labelledby="meet-face-heading" className={`minimal-card ${cardRadius} p-6 sm:p-8 space-y-6`}>
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-dashed border-white/[0.12]">
-                        <div className="flex items-center gap-3.5">
-                          <SketchLogoMark className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
-                          <div>
-                            <span className="text-[10px] font-mono text-accent uppercase tracking-widest block mb-1">
-                              Founder &amp; Creator
-                            </span>
-                            <h2 id="meet-face-heading" className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                              <RichText text="Meet the face behind ==MARCO==" />
-                            </h2>
-                          </div>
-                        </div>
-
-                        {personal.statusBadge && (
-                          <span className="sketch-chip inline-flex items-center gap-2 text-[11px] font-mono text-zinc-300 px-3 py-1 self-start sm:self-auto">
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-                            <span>{personal.statusBadge}</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <div className="lg:col-span-7 space-y-4">
-                          <div className="text-sm font-semibold text-white">
-                            {personal.displayName || personal.name}
-                            <span className="text-accent">.</span>{' '}
-                            <span className="text-xs font-mono font-normal text-zinc-400">
-                              &mdash; {personal.headline}
-                            </span>
-                          </div>
-
-                          <div className="space-y-3 text-sm text-zinc-400 leading-relaxed">
-                            {(personal.bio || []).map((para, idx) => (
-                              <p key={idx}>
-                                <RichText text={para} />
-                              </p>
-                            ))}
-                          </div>
-
-                          {(personal.roles || []).length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-2">
-                              {personal.roles.map((role, idx) => (
-                                <span
-                                  key={`${role}-${idx}`}
-                                  className="sketch-chip text-[11px] font-mono px-2.5 py-1 text-zinc-300"
-                                >
-                                  {role}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="lg:col-span-5 space-y-3">
-                          <div className="p-4 rounded-lg bg-[#09090b] border border-dashed border-white/[0.12] space-y-3">
-                            <div className="flex items-start gap-2.5">
-                              <GraduationCap className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                              <div>
-                                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                                  University &amp; Faculty
-                                </span>
-                                <div className="text-xs sm:text-sm font-medium text-white mt-0.5">
-                                  {personal.university}
-                                </div>
-                                <div className="text-xs text-zinc-400">
-                                  {personal.faculty} &bull; B.Sc. Applied Sciences
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="pt-3 border-t border-dashed border-white/[0.1] flex items-start gap-2.5">
-                              <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                              <div>
-                                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                                  Location
-                                </span>
-                                <div className="text-xs sm:text-sm font-medium text-white mt-0.5">
-                                  {personal.location}
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2">
-                            {contacts.email && (
-                              <a
-                                href={`mailto:${contacts.email}`}
-                                className="sketch-chip inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white"
-                              >
-                                <Mail className="w-3.5 h-3.5 text-accent" />
-                                <span>{contacts.email}</span>
-                              </a>
-                            )}
-                            {contacts.github && (
-                              <a
-                                href={contacts.github}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="GitHub"
-                                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
-                              >
-                                <GithubIcon className="w-4 h-4" />
-                              </a>
-                            )}
-                            {contacts.linkedin && (
-                              <a
-                                href={contacts.linkedin}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="LinkedIn"
-                                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
-                              >
-                                <LinkedinIcon className="w-4 h-4" />
-                              </a>
-                            )}
-                            {contacts.youtube && (
-                              <a
-                                href={contacts.youtube}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="YouTube"
-                                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
-                              >
-                                <YoutubeIcon className="w-4 h-4" />
-                              </a>
-                            )}
-                            {contacts.instagram && (
-                              <a
-                                href={contacts.instagram}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="Instagram"
-                                className="sketch-icon-btn w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white"
-                              >
-                                <InstagramIcon className="w-4 h-4" />
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </section>
+                    <PersonalProfileSection
+                      personal={personal}
+                      theme={theme}
+                      embedded
+                    />
 
                     {/* Work Done Under the MARCO Brand */}
                     <SketchDivider label="04 // THE WORK UNDER MARCO" />

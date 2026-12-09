@@ -98,7 +98,7 @@ export default function App() {
       {showLoader && (
         <LoadingScreen
           config={loaderCfg}
-          brandName={content.personal?.displayName || content.personal?.name}
+          brandName={content.siteConfig?.navbar?.brandText?.trim() || 'Marco'}
           lottieConfig={content.siteConfig?.lottie}
           onDone={handleLoaderDone}
         />
