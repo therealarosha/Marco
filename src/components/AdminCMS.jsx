@@ -28,6 +28,7 @@ import { Field, RichTextField, TextArea } from './cms/CmsFields';
 import { PhotoInput, VideoInput } from './cms/MediaPicker';
 import { moveItem } from '../lib/listUtils';
 import { estimateJsonKb } from '../lib/mediaUtils';
+import { SketchLogoMark } from './SketchArt';
 import { useDeviceProfile } from '../lib/deviceProfile';
 
 export default function AdminCMS({ onExit }) {
@@ -160,7 +161,7 @@ export default function AdminCMS({ onExit }) {
 
   if (!isFirebaseConfigured) {
     return (
-      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex items-center justify-center p-5">
+      <div className="min-h-screen bg-drafting-grid text-zinc-100 flex items-center justify-center p-5">
         <div className="max-w-lg w-full minimal-card rounded-xl p-7 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <span className="text-[11px] font-mono text-accent uppercase tracking-widest">
@@ -174,6 +175,7 @@ export default function AdminCMS({ onExit }) {
               <span>Back to Site</span>
             </button>
           </div>
+          <SketchLogoMark className="w-10 h-10 mb-3" />
           <h1 className="text-xl font-bold text-white mb-2">
             Connect Firebase to unlock the CMS
           </h1>
@@ -195,7 +197,7 @@ export default function AdminCMS({ onExit }) {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#09090b] text-zinc-100 flex items-center justify-center p-5">
+      <div className="min-h-screen bg-drafting-grid text-zinc-100 flex items-center justify-center p-5">
         <div className="max-w-md w-full minimal-card rounded-xl p-7 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest flex items-center gap-2">
@@ -211,6 +213,7 @@ export default function AdminCMS({ onExit }) {
             </button>
           </div>
 
+          <SketchLogoMark className="w-10 h-10 mb-3" />
           <h1 className="text-2xl font-bold text-white tracking-tight">
             Admin Console<span className="text-accent">.</span>
           </h1>
@@ -275,7 +278,7 @@ export default function AdminCMS({ onExit }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-drafting-grid text-zinc-100 flex flex-col">
       {replayingLoader && (
         <LoadingScreen
           config={draft.siteConfig?.loader}
@@ -296,6 +299,7 @@ export default function AdminCMS({ onExit }) {
               <span>Live Site</span>
             </button>
             <span className="text-zinc-700">/</span>
+            <SketchLogoMark className="w-6 h-6 shrink-0" />
             <span className="font-bold text-sm text-white">
               Studio CMS<span className="text-accent">.</span>
             </span>

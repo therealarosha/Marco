@@ -145,7 +145,10 @@ export default function Navbar({
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 p-4 rounded-xl minimal-card flex flex-col gap-1">
+          <div className="md:hidden relative mt-4 p-4 rounded-xl minimal-card flex flex-col gap-1">
+            <div className="border-b border-dashed border-white/[0.12] pb-2 mb-1 text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+              Menu
+            </div>
             {navItems.map((item) => (
               <a
                 key={item.id || item.href}

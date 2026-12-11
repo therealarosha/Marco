@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import RichText from './RichText';
+import SketchSectionHeader from './SketchSectionHeader';
 import { SketchPillarIcon } from './SketchArt';
 
 export default function LeadershipSection({
@@ -23,17 +23,14 @@ export default function LeadershipSection({
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
 
         {/* Header */}
-        <div className="max-w-2xl mb-14">
-          <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-2">
-            {sectionMeta?.eyebrow || '05 / Ethos'}
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            <RichText text={sectionMeta?.title || 'Leader at Core==.=='} />
-          </h2>
-          <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-            <RichText text={sectionMeta?.subtitle || 'Leadership is removing friction, setting a high aesthetic bar, and uniting people around meaningful work.'} />
-          </p>
-        </div>
+        <SketchSectionHeader
+          eyebrow={sectionMeta?.eyebrow || '05 / Ethos'}
+          title={sectionMeta?.title || 'Leader at Core==.=='}
+          subtitle={sectionMeta?.subtitle || 'Leadership is removing friction, setting a high aesthetic bar, and uniting people around meaningful work.'}
+          annotation="people first, always"
+          doodle="loop"
+          className="max-w-2xl mb-14"
+        />
 
         {/* 4-Column Architectural Index */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -59,7 +56,7 @@ export default function LeadershipSection({
         </div>
 
         {/* Minimal Community & Brand Origin Row */}
-        <div className={`mt-14 minimal-card ${cardRadius} p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6`}>
+        <div className={`mt-14 minimal-card sketch-tilt ${cardRadius} p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6`}>
           <div>
             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block mb-1">
               WUSL Community // MARCO Ethos

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Mail, Copy, Check, ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
-import RichText from './RichText';
+import SketchSectionHeader from './SketchSectionHeader';
 import ActionButton from './ActionButton';
-import { SketchLogoMark, SketchWordmark } from './SketchArt';
+import { SketchDoodle, SketchLogoMark, SketchWordmark } from './SketchArt';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -41,17 +41,15 @@ export default function FooterAndContact({
 
         {/* Hand-Sketched Contact Block */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 border-b border-dashed border-white/[0.12]">
-          <div className="max-w-xl">
-            <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-3">
-              {footerConfig?.eyebrow || '06 / Contact'}
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-              <RichText text={footerConfig?.heading || 'Have a project, film, or problem worth solving==?=='} />
-            </h2>
-            <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-              <RichText text={footerConfig?.subheading || 'Open for software builds, video direction, motion design, and student collaborations.'} />
-            </p>
-          </div>
+          <SketchSectionHeader
+            eyebrow={footerConfig?.eyebrow || '06 / Contact'}
+            title={footerConfig?.heading || 'Have a project, film, or problem worth solving==?=='}
+            subtitle={footerConfig?.subheading || 'Open for software builds, video direction, motion design, and student collaborations.'}
+            annotation="say hello"
+            doodle="arrow-down"
+            className="max-w-xl"
+            titleClassName="text-3xl sm:text-4xl leading-tight"
+          />
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             {buttons.map((btn) => {
@@ -102,6 +100,15 @@ export default function FooterAndContact({
 
               return <ActionButton key={btn.id || btn.label} button={btn} />;
             })}
+          </div>
+        </div>
+
+        {/* Large Hand-Drawn Sign-Off Mark */}
+        <div className="py-12 flex flex-col items-center gap-3 border-b border-dashed border-white/[0.08]">
+          <SketchWordmark className="h-14 sm:h-20 w-auto" />
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-zinc-500">
+            <SketchDoodle kind="sparkle" className="w-5 h-5 text-accent" />
+            <span>What we undertake, we finish.</span>
           </div>
         </div>
 

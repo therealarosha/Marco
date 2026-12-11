@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, GraduationCap, Mail, MapPin } from 'lucide-react';
 import RichText from './RichText';
-import { SketchLogoMark } from './SketchArt';
+import { SketchDoodle, SketchLogoMark } from './SketchArt';
 import { GithubIcon, LinkedinIcon, InstagramIcon, YoutubeIcon } from './SocialIcons';
 
 /**
@@ -27,7 +27,11 @@ export default function PersonalProfileSection({
   };
 
   const cardBody = (
-    <div className={`minimal-card ${cardRadius} p-6 sm:p-8 ${embedded ? '' : 'lg:p-10'} space-y-7`}>
+    <div className={`relative minimal-card ${cardRadius} p-6 sm:p-8 ${embedded ? '' : 'lg:p-10'} space-y-7`}>
+      <SketchDoodle
+        kind="scribble-circle"
+        className="hidden md:block absolute -top-4 -right-4 w-16 h-16 text-accent/70"
+      />
       {/* Header Row: ONLY the sketched M. logo + "Meet the face behind MARCO" */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-dashed border-white/[0.12]">
         <div className="flex items-center gap-3.5 sm:gap-4">

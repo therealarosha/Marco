@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Aperture } from 'lucide-react';
-import RichText from './RichText';
+import SketchSectionHeader from './SketchSectionHeader';
 import MediaRenderer from './MediaRenderer';
-import { SketchViewfinderFrame } from './SketchArt';
+import { SketchTape, SketchViewfinderFrame } from './SketchArt';
 
 export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
   const [activeFrame, setActiveFrame] = useState(0);
@@ -23,17 +23,13 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-2">
-              {sectionMeta?.eyebrow || '04 / Lens & Motion'}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              <RichText text={sectionMeta?.title || 'Visual Rhythm & Stills==.=='} />
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-xl">
-              <RichText text={sectionMeta?.subtitle || 'Cinematography, natural campus light, motion tests, and live direction.'} />
-            </p>
-          </div>
+          <SketchSectionHeader
+            eyebrow={sectionMeta?.eyebrow || '04 / Lens & Motion'}
+            title={sectionMeta?.title || 'Visual Rhythm & Stills==.=='}
+            subtitle={sectionMeta?.subtitle || 'Cinematography, natural campus light, motion tests, and live direction.'}
+            annotation="framed at 24fps"
+            doodle="scribble-circle"
+          />
 
           <div className="sketch-chip inline-flex items-center gap-2 font-mono text-[11px] text-zinc-300 px-3 py-1.5 self-start md:self-auto">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
@@ -45,7 +41,8 @@ export default function FilmStripGallery({ gallery = [], sectionMeta, theme }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
           {/* Main Monochrome Viewfinder (8 cols) */}
-          <div className={`lg:col-span-8 minimal-card ${cardRadius} p-3 sm:p-4 flex flex-col`}>
+          <div className={`lg:col-span-8 relative minimal-card ${cardRadius} p-3 sm:p-4 flex flex-col`}>
+            <SketchTape className="-top-2 left-8 -rotate-3 z-30" />
             <div className="relative aspect-video rounded-lg bg-[#09090b] border border-white/[0.06] flex flex-col justify-between p-4 sm:p-6 overflow-hidden">
 
               {hasVideo ? (

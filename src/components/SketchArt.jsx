@@ -1,4 +1,5 @@
 import React, { memo, useId } from 'react';
+import { useDrawOnView } from '../lib/drawOnView';
 
 const M_LOGO_PATH =
   'M27 71 V32 H36 L47.5 53.5 L59 32 H68 V71 H59.8 V46 L49.4 64.5 H45.6 L35.2 46 V71 Z';
@@ -213,8 +214,11 @@ export const SketchWordmark = memo(function SketchWordmark({ className = 'h-6 w-
  * Hand-drawn Signal Orange underline stroke for highlighted phrases and active tabs.
  */
 export const SketchUnderline = memo(function SketchUnderline({ className = '' }) {
+  const drawRef = useDrawOnView();
   return (
     <svg
+      ref={drawRef}
+      data-draw=""
       viewBox="0 0 220 12"
       preserveAspectRatio="none"
       fill="none"
@@ -222,17 +226,21 @@ export const SketchUnderline = memo(function SketchUnderline({ className = '' })
       aria-hidden="true"
     >
       <path
+        pathLength="100"
         d="M2 8.5 Q 55 3.5, 110 7.2 T 218 5.2"
         stroke="var(--accent, #FF4D00)"
         strokeWidth="2.4"
         strokeLinecap="round"
+        className="sketch-draw"
       />
       <path
+        pathLength="100"
         d="M12 10.5 Q 85 7.5, 165 9.2"
         stroke="var(--accent, #FF4D00)"
         strokeOpacity="0.4"
         strokeWidth="1.2"
         strokeLinecap="round"
+        className="sketch-draw"
       />
     </svg>
   );
@@ -242,15 +250,19 @@ export const SketchUnderline = memo(function SketchUnderline({ className = '' })
  * Architectural hand-ruled hairline divider between sections.
  */
 export const SketchDivider = memo(function SketchDivider({ label = '' }) {
+  const leftRef = useDrawOnView();
+  const rightRef = useDrawOnView();
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-2 flex items-center gap-4 select-none" aria-hidden="true">
-      <svg viewBox="0 0 400 8" preserveAspectRatio="none" className="h-2 flex-1 opacity-30">
+      <svg ref={leftRef} data-draw="" viewBox="0 0 400 8" preserveAspectRatio="none" className="h-2 flex-1 opacity-30">
         <path
+          pathLength="100"
           d="M0 4.5 Q 100 2.5, 200 4.2 T 400 3.8"
           fill="none"
           stroke="#FAFAFA"
           strokeWidth="1.2"
           strokeLinecap="round"
+          className="sketch-draw"
         />
       </svg>
       {label ? (
@@ -260,13 +272,15 @@ export const SketchDivider = memo(function SketchDivider({ label = '' }) {
       ) : (
         <span className="w-1.5 h-1.5 rounded-full bg-accent/80 shrink-0" />
       )}
-      <svg viewBox="0 0 400 8" preserveAspectRatio="none" className="h-2 flex-1 opacity-30">
+      <svg ref={rightRef} data-draw="" viewBox="0 0 400 8" preserveAspectRatio="none" className="h-2 flex-1 opacity-30">
         <path
+          pathLength="100"
           d="M0 3.8 Q 100 5.5, 200 3.9 T 400 4.4"
           fill="none"
           stroke="#FAFAFA"
           strokeWidth="1.2"
           strokeLinecap="round"
+          className="sketch-draw"
         />
       </svg>
     </div>
@@ -425,21 +439,26 @@ export const SketchPillarIcon = memo(function SketchPillarIcon({ index = 0, clas
  * Hand-drawn bridge-to-lens subtle watermark sketch for Hero / Brand headers.
  */
 export const SketchBridgeHorizon = memo(function SketchBridgeHorizon({ className = '' }) {
+  const drawRef = useDrawOnView();
   return (
-    <svg viewBox="0 0 600 120" fill="none" className={className} aria-hidden="true">
+    <svg ref={drawRef} data-draw="" viewBox="0 0 600 120" fill="none" className={className} aria-hidden="true">
       <path
+        pathLength="100"
         d="M20 96 Q 150 92, 300 95 T 580 94"
         stroke="var(--accent, #FF4D00)"
         strokeOpacity="0.7"
         strokeWidth="1.8"
         strokeLinecap="round"
+        className="sketch-draw"
       />
       <path
+        pathLength="100"
         d="M70 95 V24 M70 28 Q 160 74, 250 28 M250 94 V24 M115 62 V94 M160 72 V94 M205 62 V94"
         stroke="#FAFAFA"
         strokeOpacity="0.28"
         strokeWidth="1.35"
         strokeLinecap="round"
+        className="sketch-draw"
       />
       <path
         d="M250 28 Q 375 76, 510 56"
@@ -447,11 +466,133 @@ export const SketchBridgeHorizon = memo(function SketchBridgeHorizon({ className
         strokeOpacity="0.18"
         strokeWidth="1.15"
         strokeDasharray="5 5"
+        className="sketch-fade"
       />
-      <circle cx="515" cy="56" r="22" stroke="#FAFAFA" strokeOpacity="0.28" strokeWidth="1.4" />
-      <circle cx="515" cy="56" r="11" stroke="#FAFAFA" strokeOpacity="0.2" strokeWidth="1.1" />
-      <circle cx="385" cy="64" r="3.5" fill="var(--accent, #FF4D00)" fillOpacity="0.9" />
+      <circle cx="515" cy="56" r="22" stroke="#FAFAFA" strokeOpacity="0.28" strokeWidth="1.4" className="sketch-fade" />
+      <circle cx="515" cy="56" r="11" stroke="#FAFAFA" strokeOpacity="0.2" strokeWidth="1.1" className="sketch-fade" />
+      <circle cx="385" cy="64" r="3.5" fill="var(--accent, #FF4D00)" fillOpacity="0.9" className="sketch-fade" />
     </svg>
+  );
+});
+
+/**
+ * Hand-drawn drafting & notebook margin doodles that ink in on scroll.
+ */
+export const SketchDoodle = memo(function SketchDoodle({
+  kind = 'arrow-curve',
+  className = 'w-8 h-8 text-accent',
+}) {
+  const drawRef = useDrawOnView();
+
+  const renderPaths = () => {
+    switch (kind) {
+      case 'arrow-down':
+        return (
+          <path
+            pathLength="100"
+            d="M32 8 C26 22, 38 34, 31 52 M22 43 L31 54 L41 44"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="sketch-draw"
+          />
+        );
+      case 'sparkle':
+        return (
+          <path
+            pathLength="100"
+            d="M32 10 V54 M10 32 H54 M17 17 L47 47 M47 17 L17 47 M32 6 L32 8 M32 56 L32 58"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="sketch-draw"
+          />
+        );
+      case 'scribble-circle':
+        return (
+          <>
+            <path
+              pathLength="100"
+              d="M32 11 C49 11, 56 22, 54 34 C52 46, 41 53, 28 52 C14 51, 9 40, 11 28 C13 16, 23 11, 36 13"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              className="sketch-draw"
+            />
+            <path
+              pathLength="100"
+              d="M26 14 C44 12, 54 20, 52 33 C50 45, 38 51, 25 49 C15 47, 12 36, 15 24"
+              stroke="currentColor"
+              strokeOpacity="0.55"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              className="sketch-draw"
+            />
+          </>
+        );
+      case 'star':
+        return (
+          <path
+            pathLength="100"
+            d="M32 11 L37.5 24.5 L52 25.5 L40.5 34.8 L44.5 49 L32 40.5 L19.5 49 L23.5 34.8 L12 25.5 L26.5 24.5 Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="sketch-draw"
+          />
+        );
+      case 'loop':
+        return (
+          <path
+            pathLength="100"
+            d="M8 40 C19 41, 27 21, 22 18 C17 15, 14 35, 29 37 C41 39, 47 21, 42 18 C37 15, 35 36, 56 34"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="sketch-draw"
+          />
+        );
+      case 'arrow-curve':
+      default:
+        return (
+          <path
+            pathLength="100"
+            d="M10 42 C18 22, 36 18, 52 26 M43 18 L54 27 L42 33"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="sketch-draw"
+          />
+        );
+    }
+  };
+
+  return (
+    <svg
+      ref={drawRef}
+      data-draw=""
+      viewBox="0 0 64 64"
+      fill="none"
+      className={`pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      {renderPaths()}
+    </svg>
+  );
+});
+
+/**
+ * Translucent masking-tape corner strip for pinned photography and sketch frames.
+ */
+export const SketchTape = memo(function SketchTape({ className = '' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute w-14 h-4 bg-[#FAFAFA]/10 border border-dashed border-white/25 rounded-[2px] pointer-events-none ${className}`}
+    />
   );
 });
 

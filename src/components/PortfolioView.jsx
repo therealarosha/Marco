@@ -8,6 +8,7 @@ import LeadershipSection from './LeadershipSection';
 import FooterAndContact from './FooterAndContact';
 import CustomPageView from './CustomPageView';
 import PersonalProfileSection from './PersonalProfileSection';
+import SketchScrollProgress from './SketchScrollProgress';
 import { SketchDivider } from './SketchArt';
 import { defaultBrandPage } from '../data/portfolioData';
 import { applyThemeToRoot } from '../lib/themeUtils';
@@ -173,6 +174,7 @@ export default function PortfolioView({
         theme.showDotGrid !== false ? 'bg-drafting-grid' : 'bg-[#09090b]'
       } text-zinc-100 relative selection:bg-accent/25 selection:text-white overflow-x-hidden`}
     >
+      {!isPreview && <SketchScrollProgress />}
       {!deferAnimations && lottieConfig.enabled && lottieConfig.scope !== 'hero' && (
         <Suspense fallback={null}>
           <LottieBackground

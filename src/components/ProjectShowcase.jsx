@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Code2, Film, X } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
-import RichText from './RichText';
+import SketchSectionHeader from './SketchSectionHeader';
 import MediaRenderer from './MediaRenderer';
-import { SketchUnderline } from './SketchArt';
+import { SketchTape, SketchUnderline } from './SketchArt';
 import { parseVideoSource } from '../lib/mediaUtils';
 
 export default function ProjectShowcase({ projects, sectionMeta, theme }) {
@@ -32,17 +32,13 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
 
         {/* Header & Minimal Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-2">
-              {sectionMeta?.eyebrow || '03 / Selected Work'}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              <RichText text={sectionMeta?.title || 'Creations & Productions==.=='} />
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-xl">
-              <RichText text={sectionMeta?.subtitle || 'Practical software solutions, documentaries, motion packages, and visual identities.'} />
-            </p>
-          </div>
+          <SketchSectionHeader
+            eyebrow={sectionMeta?.eyebrow || '03 / Selected Work'}
+            title={sectionMeta?.title || 'Creations & Productions==.=='}
+            subtitle={sectionMeta?.subtitle || 'Practical software solutions, documentaries, motion packages, and visual identities.'}
+            annotation="shipped, not just sketched"
+            doodle="star"
+          />
 
           <div className="flex flex-wrap items-center gap-5 border-b border-dashed border-white/[0.12]">
             {filterOptions.map((opt) => {
@@ -76,7 +72,7 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
               <div
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                className={`minimal-card ${cardRadius} p-6 cursor-pointer group flex flex-col justify-between`}
+                className={`minimal-card sketch-tilt ${cardRadius} p-6 cursor-pointer group flex flex-col justify-between`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -96,6 +92,8 @@ export default function ProjectShowcase({ projects, sectionMeta, theme }) {
 
                   {cardThumb && (
                     <div className="mt-3 relative">
+                      <SketchTape className="-top-2 left-4 -rotate-6 z-20" />
+                      <SketchTape className="-top-2 right-4 rotate-6 z-20" />
                       <MediaRenderer
                         imageUrl={cardThumb}
                         title={project.title}

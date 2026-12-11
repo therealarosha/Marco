@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import RichText from './RichText';
+import SketchSectionHeader from './SketchSectionHeader';
 import { SketchUnderline, SketchDisciplineGlyph } from './SketchArt';
 
 export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
@@ -20,17 +20,13 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
 
         {/* Header & Minimal Underline Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest block mb-2">
-              {sectionMeta?.eyebrow || '02 / Toolkit'}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              <RichText text={sectionMeta?.title || 'Code & Cinema Arsenal==.=='} />
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-xl">
-              <RichText text={sectionMeta?.subtitle || 'Software speed paired with visual restraint.'} />
-            </p>
-          </div>
+          <SketchSectionHeader
+            eyebrow={sectionMeta?.eyebrow || '02 / Toolkit'}
+            title={sectionMeta?.title || 'Code & Cinema Arsenal==.=='}
+            subtitle={sectionMeta?.subtitle || 'Software speed paired with visual restraint.'}
+            annotation="tools of the trade"
+            doodle="arrow-curve"
+          />
 
           <div className="flex flex-wrap items-center gap-6 border-b border-dashed border-white/[0.12]">
             {tabs.map((tab) => {
@@ -66,7 +62,7 @@ export default function CreativeArsenal({ arsenal, sectionMeta, theme }) {
           {activeItems.map((item, idx) => (
             <div
               key={`${activeTab}-${idx}`}
-              className={`minimal-card ${cardRadius} p-6 flex flex-col justify-between`}
+              className={`minimal-card sketch-tilt ${cardRadius} p-6 flex flex-col justify-between`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

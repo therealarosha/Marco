@@ -4,7 +4,7 @@ import RichText from './RichText';
 import MediaRenderer from './MediaRenderer';
 import ActionButton from './ActionButton';
 import PersonalProfileSection from './PersonalProfileSection';
-import { SketchDisciplineGlyph, SketchDivider } from './SketchArt';
+import { SketchDisciplineGlyph, SketchDivider, SketchTape } from './SketchArt';
 import { parseVideoSource } from '../lib/mediaUtils';
 
 const ASPECT_MAP = {
@@ -74,7 +74,8 @@ export default function CustomPageView({
       case 'photo': {
         const aspect = ASPECT_MAP[block.aspect || '16:9'] ?? 'aspect-video';
         return (
-          <figure className={`minimal-card ${cardRadius} p-2 sm:p-3 overflow-hidden`}>
+          <figure className={`relative minimal-card ${cardRadius} p-2 sm:p-3`}>
+            <SketchTape className="-top-2 left-6 -rotate-6 z-20" />
             {block.imageUrl ? (
               <MediaRenderer
                 imageUrl={block.imageUrl}
@@ -104,7 +105,10 @@ export default function CustomPageView({
         return (
           <div className={`grid grid-cols-1 ${cols} gap-4`}>
             {items.map((item, idx) => (
-              <figure key={idx} className={`minimal-card ${cardRadius} p-2.5 overflow-hidden`}>
+              <figure key={idx} className={`relative minimal-card sketch-tilt ${cardRadius} p-2.5`}>
+                <SketchTape
+                  className={`-top-2 left-5 z-20 ${idx % 2 === 0 ? '-rotate-6' : 'rotate-6'}`}
+                />
                 {item.imageUrl ? (
                   <MediaRenderer
                     imageUrl={item.imageUrl}

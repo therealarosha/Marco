@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import TerminalWidget from './TerminalWidget';
 import RichText from './RichText';
 import ActionButton from './ActionButton';
-import { SketchBridgeHorizon, SketchDisciplineGlyph, SketchLogoMark } from './SketchArt';
+import { SketchBridgeHorizon, SketchDisciplineGlyph, SketchDoodle, SketchLogoMark } from './SketchArt';
 
 const LottieBackground = lazy(() => import('./LottieBackground'));
 
@@ -184,7 +184,7 @@ export default function HeroBento({
         return (
           <div
             key="academia"
-            className={`minimal-card ${cardRadius} p-6 flex flex-col justify-between`}
+            className={`minimal-card sketch-tilt ${cardRadius} p-6 flex flex-col justify-between`}
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -218,7 +218,7 @@ export default function HeroBento({
         return (
           <div
             key="craft"
-            className={`minimal-card ${cardRadius} p-6 flex flex-col justify-between`}
+            className={`minimal-card sketch-tilt ${cardRadius} p-6 flex flex-col justify-between`}
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -276,7 +276,12 @@ export default function HeroBento({
         </div>
 
         {/* Minimalist Editorial Header */}
-        <div className="mb-12 max-w-3xl">
+        <div className="relative mb-12 max-w-3xl">
+          <SketchDoodle
+            kind="sparkle"
+            className="hidden md:block absolute -top-6 -left-8 w-8 h-8 text-accent"
+          />
+
           <div className="sketch-chip inline-flex items-center gap-2 text-xs font-mono text-zinc-300 px-3 py-1 mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
             <span>{personal.statusBadge}</span>
@@ -291,6 +296,13 @@ export default function HeroBento({
           <p className="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
             <RichText text={subheadline} />
           </p>
+
+          <div className="hidden lg:flex absolute -bottom-10 right-0 items-center gap-2 select-none pointer-events-none">
+            <SketchDoodle kind="arrow-down" className="w-10 h-10 text-zinc-500" />
+            <span className="text-[11px] font-mono italic text-zinc-400">
+              what we build &darr;
+            </span>
+          </div>
         </div>
 
         {/* Minimalist Monotone Bento Grid */}
